@@ -8,5 +8,5 @@
     "apps/weibo",
     "core"
   ],
-  "output": "dist/adblock.module"
+  "output": "dist/shadowrocket/adblock.module"
 }

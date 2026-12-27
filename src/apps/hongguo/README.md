@@ -37,7 +37,7 @@ v2 已补齐这两个域名。完整去广告和自动续播效果仍需设备�
 实验分支订阅地址：
 
 ```text
-https://raw.githubusercontent.com/akiralereal/shadowrocket-toolkit/main/dist/hongguo-experimental.module
+https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/hongguo-experimental.module
 ```
 
 1. 在 Shadowrocket 中新增此模块，启用并重新应用配置；使用规则模式。

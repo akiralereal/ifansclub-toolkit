@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-RUNTIME_COMMIT = json.loads((ROOT / "third_party/scripts.json").read_text())["akiralereal/shadowrocket-toolkit"]["commit"]
+RUNTIME_COMMIT = json.loads((ROOT / "third_party/scripts.json").read_text())["akiralereal/ifansclub-toolkit"]["commit"]
 
 from modulelib import (  # noqa: E402
     ModuleData,
@@ -43,7 +43,7 @@ class ModuleTests(unittest.TestCase):
         expected = {profile.output.resolve() for profile in all_profiles()}
         actual = {
             path.resolve()
-            for path in (ROOT / "dist").iterdir()
+            for path in (ROOT / "dist" / "shadowrocket").iterdir()
             if path.is_file() and not path.name.startswith(".")
         }
         self.assertEqual(actual, expected)
@@ -119,7 +119,7 @@ class ModuleTests(unittest.TestCase):
 
     def test_runtime_scripts_are_self_hosted_and_commit_pinned(self) -> None:
         lock = json.loads((ROOT / "third_party/scripts.json").read_text(encoding="utf-8"))
-        repository = "akiralereal/shadowrocket-toolkit"
+        repository = "akiralereal/ifansclub-toolkit"
         self.assertEqual(set(lock), {repository})
 
         def assert_locked(script_path: str) -> None:
@@ -420,7 +420,7 @@ class ModuleTests(unittest.TestCase):
         )
 
         lock = json.loads((ROOT / "third_party/scripts.json").read_text(encoding="utf-8"))
-        runtime = lock["akiralereal/shadowrocket-toolkit"]
+        runtime = lock["akiralereal/ifansclub-toolkit"]
         self.assertEqual(runtime["commit"], pinned_commit)
         self.assertEqual(
             runtime["files"]["scripts/youtube-response.js"],
@@ -559,7 +559,7 @@ class ModuleTests(unittest.TestCase):
         )
 
         lock = json.loads((ROOT / "third_party/scripts.json").read_text(encoding="utf-8"))
-        runtime = lock["akiralereal/shadowrocket-toolkit"]
+        runtime = lock["akiralereal/ifansclub-toolkit"]
         self.assertEqual(runtime["commit"], pinned_commit)
         self.assertEqual(
             {

@@ -5,5 +5,5 @@
   "components": [
     "apps/spotify/vip"
   ],
-  "output": "dist/spotify.module"
+  "output": "dist/shadowrocket/spotify.module"
 }

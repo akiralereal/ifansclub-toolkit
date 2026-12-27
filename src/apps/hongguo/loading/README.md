@@ -31,7 +31,7 @@ V2 的设备日志已经确认两个 `-lf` 广告 API 被拒绝，随后长时�
 ## 安装
 
 ```text
-https://raw.githubusercontent.com/akiralereal/shadowrocket-toolkit/main/dist/hongguo-loading-experimental.module
+https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/hongguo-loading-experimental.module
 ```
 
 1. 关闭原来的 `iFansClub - Hongguo Experimental`（V2）。不要同时启用两份红果模块，

@@ -3,6 +3,7 @@ name: Validate
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,3 +32,27 @@ jobs:
         run: node --test tests/runtime.test.js
       - name: Audit runtime hashes and pinned commits
         run: python3 tools/audit_scripts.py --local-only
+
+  publish-legacy:
+    needs: modules
+    if: github.repository == 'akiralereal/ifansclub-toolkit' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    concurrency: shadowrocket-legacy
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish validated modules to the compatibility repository
+        env:
+          LEGACY_PUBLISH_KEY: ${{ secrets.LEGACY_PUBLISH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          keydir=$(mktemp -d)
+          trap 'rm -rf "$keydir"' EXIT
+          printf '%s\n' "$LEGACY_PUBLISH_KEY" > "$keydir/key"
+          unset LEGACY_PUBLISH_KEY
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$keydir/hosts"
+          export GIT_SSH_COMMAND="ssh -i $keydir/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$keydir/hosts -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519"
+          bash tools/publish-legacy.sh

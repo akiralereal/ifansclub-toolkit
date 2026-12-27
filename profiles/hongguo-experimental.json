@@ -5,5 +5,5 @@
   "components": [
     "apps/hongguo"
   ],
-  "output": "dist/hongguo-experimental.module"
+  "output": "dist/shadowrocket/hongguo-experimental.module"
 }

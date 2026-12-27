@@ -5,5 +5,5 @@
   "components": [
     "apps/youtube"
   ],
-  "output": "dist/youtube.module"
+  "output": "dist/shadowrocket/youtube.module"
 }
