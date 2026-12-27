@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://akiralereal.github.io/ifansclub-toolkit/">
-    <img src="docs/cover.png" width="560" alt="iFansClub Toolkit 订阅中心 · 广告拦截、规则分流、请求重写、脚本增强和 DNS 过滤">
+    <img src="https://akiralereal.github.io/ifansclub-toolkit/cover.png" width="560" alt="iFansClub Toolkit 订阅中心 · 广告拦截、规则分流、请求重写、脚本增强和 DNS 过滤">
   </a>
 </p>
 
