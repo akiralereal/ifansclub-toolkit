@@ -5,5 +5,9 @@
   "components": [
     "apps/spotify/vip"
   ],
-  "output": "dist/shadowrocket/spotify.module"
+  "output": "dist/shadowrocket/spotify.module",
+  "catalog": {
+    "order": 30,
+    "icon": "spotify"
+  }
 }

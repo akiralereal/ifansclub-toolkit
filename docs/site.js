@@ -10,7 +10,7 @@ function openModule() {
   const item = subscription(app, id);
   if (!item) return false;
   const url = item.files[0].url;
-  get('title').textContent = item.title + (id === loading ? '（测试版）' : '');
+  get('title').textContent = item.title + (item.experimental ? '（测试版）' : '');
   get('hint').textContent = '请在 ' + client.name + ' 中确认导入。若没有自动跳转，请点击下方按钮。';
   get('open').textContent = '打开 ' + client.name;
   get('open').href = item.href;
@@ -71,8 +71,8 @@ function card(app, id) {
   const container = element('article', 'card');
   const info = element('div', 'info');
   const title = element('h3', '', item.title);
-  if (item.icon === 'hongguo') title.append(element('span', 'badge experimental', '测试版'));
-  info.append(title, element('p', '', item.description));
+  if (item.experimental) title.append(element('span', 'badge experimental', '测试版'));
+  info.append(title, element('p', '', item.description), element('small', '', '更新于 ' + item.updated));
   const actions = element('div', 'actions');
   if (item.href) {
     const link = element('a', 'primary action');
@@ -107,7 +107,7 @@ function render() {
   get('note').textContent = client.note || '';
   get('note').hidden = !client.note;
   get('instructions').textContent = client.help;
-  get('readme').href = repository + '#' + client.anchor;
+  get('readme').href = document.querySelector('.repo').href + '#' + client.anchor;
   get('subscriptions').replaceChildren(...client.ids.map(id => card(app, id)));
 }
 

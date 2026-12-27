@@ -5,5 +5,15 @@
   "components": [
     "apps/hongguo/loading"
   ],
-  "output": "dist/shadowrocket/hongguo-loading-experimental.module"
+  "output": "dist/shadowrocket/hongguo-loading-experimental.module",
+  "catalog": {
+    "title": "红果短剧",
+    "order": 40,
+    "icon": "hongguo",
+    "experimental": true,
+    "tag": "Hongguo",
+    "routing_title": "红果 · 保留部分 TCP",
+    "dns_title": "红果 · 精简版",
+    "dns_note": "建议先试此版"
+  }
 }

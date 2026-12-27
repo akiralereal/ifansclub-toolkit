@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Iterable
@@ -25,6 +25,7 @@ class Profile:
     components: tuple[str, ...]
     output: Path
     mitm_h2: bool
+    catalog: dict = field(default_factory=dict, hash=False)
 
 
 @dataclass(frozen=True)
@@ -85,6 +86,7 @@ def load_profile(path: Path) -> Profile:
         components=components,
         output=output,
         mitm_h2=mitm_h2,
+        catalog=payload.get("catalog", {}),
     )
 
 

@@ -75,6 +75,5 @@ def resources(profile: Profile, data: ModuleData) -> dict[Path, str]:
         if data.hostnames:
             lines.extend(["hostname = " + ", ".join(data.hostnames), ""])
         outputs[DIR / f"{stem}.conf"] = "\n".join([*lines, *rewrites]) + "\n"
-    if skipped and not outputs:
-        raise ModuleError(f"no supported Quantumult X entries for {stem}")
+    # UDP-only profiles have no equivalent QX resource. Leave them out of the catalog.
     return outputs

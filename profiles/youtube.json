@@ -5,5 +5,13 @@
   "components": [
     "apps/youtube"
   ],
-  "output": "dist/shadowrocket/youtube.module"
+  "output": "dist/shadowrocket/youtube.module",
+  "catalog": {
+    "title": "YouTube",
+    "order": 20,
+    "icon": "youtube",
+    "routing_title": "YouTube · 仅限 UDP",
+    "routing_note": "尝试让 QUIC 回落到 TCP，不能单独去除视频广告",
+    "routing_order": 50
+  }
 }

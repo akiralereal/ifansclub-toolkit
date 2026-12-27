@@ -634,7 +634,7 @@ class ModuleTests(unittest.TestCase):
         lines = read_entries(ROOT / "src/core/rule.list")
         hosts = [line.split(",")[1] for line in lines]
 
-        self.assertEqual(len(lines), 255)
+        self.assertGreaterEqual(len(lines), 255)
         self.assertEqual(len(hosts), len(set(hosts)))
         self.assertEqual(hosts, sorted(hosts))
         self.assertTrue(

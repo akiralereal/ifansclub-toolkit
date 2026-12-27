@@ -19,15 +19,21 @@ class QuantumultXTests(unittest.TestCase):
         self.profiles = {p.path.stem: p for p in all_profiles()}
 
     def test_inventory_and_public_links(self):
-        expected = {
+        original = {
             "adblock.list", "adblock.conf", "youtube.conf", "spotify.conf",
             "hongguo-loading-experimental.list", "hongguo-loading-experimental.conf",
             "hongguo-experimental.list",
         }
+        expected = {path.name for profile in self.profiles.values()
+                    for path in resources(profile, collect(profile))}
+        self.assertTrue(original <= expected)
         self.assertEqual({p.name for p in DIR.iterdir() if p.suffix in {".list", ".conf"}}, expected)
         readme = (ROOT / "README.md").read_text()
-        for name in expected - {"hongguo-experimental.list"}:
-            self.assertIn(f"/main/dist/quantumultx/{name})", readme)
+        for profile in self.profiles.values():
+            if "only" in profile.catalog and "quantumultx" not in profile.catalog["only"]:
+                continue
+            for path in resources(profile, collect(profile)):
+                self.assertIn(f"/main/dist/quantumultx/{path.name})", readme)
 
     def test_exact_filters_and_no_broader_udp_reject(self):
         for stem, profile in self.profiles.items():
@@ -40,7 +46,8 @@ class QuantumultXTests(unittest.TestCase):
                     if rule.startswith("AND,"):
                         domain = rule.split(",")[2].split(")")[0]
                         self.assertNotIn(domain, domains)
-                        self.assertIn(domain, (DIR / (stem + ".conf")).read_text().splitlines()[2])
+                        for path in resources(profile, data):
+                            self.assertIn(domain, path.read_text().splitlines()[2])
         self.assertFalse((DIR / "youtube.list").exists())
 
     def test_rewrites_scripts_and_hostname_order(self):

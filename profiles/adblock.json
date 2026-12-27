@@ -8,5 +8,10 @@
     "apps/weibo",
     "core"
   ],
-  "output": "dist/shadowrocket/adblock.module"
+  "output": "dist/shadowrocket/adblock.module",
+  "catalog": {
+    "title": "通用去广告",
+    "order": 10,
+    "tag": "AdBlock"
+  }
 }

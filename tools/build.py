@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
 
-from modulelib import ROOT, ModuleError, Profile, all_profiles, collect
+from modulelib import ROOT, ModuleError, Profile, all_profiles, collect, render
 from targets import artifacts
+from catalog import public_files
 
 
 def update_profile_dates(
@@ -44,12 +46,31 @@ def update_profile_dates(
     return changed
 
 
+def generate(profiles: list[Profile]) -> dict[Path, str]:
+    outputs = {}
+    builds = []
+    for profile in profiles:
+        if (profile.output.parent != ROOT / "dist/shadowrocket"
+                or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", profile.output.stem)
+                or profile.output.name != profile.path.stem + ".module"):
+            raise ModuleError(f"{profile.path}: expected dist/shadowrocket/<profile>.module")
+        data = collect(profile)
+        generated = artifacts(profile, data)
+        overlap = outputs.keys() & generated.keys()
+        if overlap:
+            raise ModuleError(f"duplicate subscription output: {sorted(overlap)}")
+        outputs.update(generated)
+        builds.append((profile, data, generated))
+    outputs.update(public_files(builds))
+    return outputs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build modules, plugins and routing rule sets")
     parser.add_argument(
         "--check",
         action="store_true",
-        help="fail when dist output differs from generated content",
+        help="check generated subscriptions, README and Pages catalog",
     )
     parser.add_argument(
         "--update-date",
@@ -57,7 +78,14 @@ def main() -> int:
         metavar="PROFILE",
         help="stamp a profile name or all with today's local date; repeatable",
     )
+    parser.add_argument(
+        "--update-changed", action="store_true",
+        help="stamp only profiles whose generated module changed since the last build",
+    )
     args = parser.parse_args()
+    if args.update_changed:
+        if args.check or args.update_date:
+            parser.error("--update-changed cannot be combined with --check or --update-date")
     if args.check and args.update_date:
         parser.error("--check cannot be combined with --update-date")
 
@@ -65,6 +93,13 @@ def main() -> int:
         profiles = all_profiles()
         if not profiles:
             raise ModuleError("no profiles found")
+
+        if args.update_changed:
+            args.update_date = [
+                profile.path.stem for profile in profiles
+                if not profile.output.is_file()
+                or profile.output.read_bytes() != render(profile).encode("utf-8")
+            ]
 
         if args.update_date:
             changed = update_profile_dates(
@@ -77,17 +112,16 @@ def main() -> int:
             profiles = all_profiles()
 
         stale: list[str] = []
-        for profile in profiles:
-            for path, content in artifacts(profile, collect(profile)).items():
-                encoded = content.encode("utf-8")
-                if path.is_file() and path.read_bytes() == encoded:
-                    continue
-                if args.check:
-                    stale.append(str(path.relative_to(ROOT)))
-                    continue
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(encoded)
-                print(f"built {path}")
+        for path, content in generate(profiles).items():
+            encoded = content.encode("utf-8")
+            if path.is_file() and path.read_bytes() == encoded:
+                continue
+            if args.check:
+                stale.append(str(path.relative_to(ROOT)))
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(encoded)
+            print(f"built {path}")
 
         if stale:
             print("stale generated files:", file=sys.stderr)

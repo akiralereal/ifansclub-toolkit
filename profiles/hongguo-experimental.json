@@ -5,5 +5,18 @@
   "components": [
     "apps/hongguo"
   ],
-  "output": "dist/shadowrocket/hongguo-experimental.module"
+  "output": "dist/shadowrocket/hongguo-experimental.module",
+  "catalog": {
+    "order": 45,
+    "icon": "hongguo",
+    "experimental": true,
+    "only": [
+      "mihomo",
+      "singbox",
+      "adguardhome"
+    ],
+    "routing_title": "红果 · 纯域名版",
+    "dns_title": "红果 · 扩展版",
+    "routing_note": "可能影响启动或续播"
+  }
 }

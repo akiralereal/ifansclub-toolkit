@@ -1,0 +1,43 @@
+{
+  "shadowrocket": {
+    "name": "Shadowrocket",
+    "anchor": "shadowrocket-模块",
+    "scheme": "shadowrocket://install?module=",
+    "help": "在「配置」→「模块」中通过 URL 添加，启用后重新应用配置。需要处理 HTTPS 响应时，请开启 HTTPS 解密，只信任本机生成的证书。老用户无需重复添加。"
+  },
+  "surge": {
+    "name": "Surge",
+    "anchor": "surge-模块-beta",
+    "scheme": "surge:///install-module?url=",
+    "help": "在「模块」中通过 URL 添加并启用。按需开启重写、脚本和 HTTPS 解密（MitM），只信任本机生成的证书。"
+  },
+  "loon": {
+    "name": "Loon",
+    "anchor": "loon-插件-beta",
+    "help": "在「插件」中通过 URL 添加并启用。按需开启复写、脚本和 HTTPS 解密（MitM），只信任本机生成的证书。"
+  },
+  "quantumultx": {
+    "name": "Quantumult X",
+    "anchor": "quantumult-x-beta",
+    "note": "一键导入会追加所需资源。手动添加时，请分别复制并启用同一项下的分流和重写。",
+    "help": "将分流链接添加到「分流」的远程资源，重写链接添加到「重写」的远程资源。HTTPS 重写需要开启 MitM 并信任本机生成的证书。"
+  },
+  "mihomo": {
+    "name": "Mihomo",
+    "anchor": "mihomo-beta",
+    "note": "适用于 Clash Meta。复制 YAML 规则集链接，在现有配置中引用。红果两个版本只选一个。",
+    "help": "在 rule-providers 中新增独立的规则集，选择 classical，再在 rules 中指定 REJECT。拒绝规则应放在其他可能命中的规则之前。"
+  },
+  "singbox": {
+    "name": "sing-box",
+    "anchor": "sing-box-beta",
+    "note": "复制 JSON 规则集链接，在现有配置中引用。红果两个版本只选一个。",
+    "help": "在 route.rule_set 中添加远程规则集，使用 source 格式，再在 route.rules 中指定 reject。请保留原有路由和出站设置。"
+  },
+  "adguardhome": {
+    "name": "AdGuard Home",
+    "anchor": "adguard-home-beta",
+    "note": "在「过滤器」→「DNS 黑名单」中添加自定义列表。红果两个版本只选一个。",
+    "help": "粘贴订阅链接并启用，无需 HTTPS 解密。仅匹配列出的精确域名，使用同一个 DNS 的其他设备也可能受到影响。"
+  }
+}

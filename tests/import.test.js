@@ -91,7 +91,8 @@ test('each README shortcut adds exactly the subscriptions listed alongside it', 
       assert.deepEqual([visit(link.search).elements.url.value], manual);
     }
   }
-  assert.equal(seen.size, 16);
+  assert.deepEqual(seen, new Set(refs.keys()));
+  assert.ok(seen.size >= 16);
 });
 
 test('all seven clients match the README links and available files', () => {

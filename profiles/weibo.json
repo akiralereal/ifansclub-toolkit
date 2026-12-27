@@ -5,5 +5,8 @@
   "components": [
     "apps/weibo/retired"
   ],
-  "output": "dist/shadowrocket/weibo.module"
+  "output": "dist/shadowrocket/weibo.module",
+  "catalog": {
+    "only": []
+  }
 }

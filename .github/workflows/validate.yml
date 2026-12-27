@@ -10,20 +10,26 @@ permissions:
 
 jobs:
   modules:
-    # Python 3.9 has prebuilt binaries for 24.04, but not Ubuntu 26.04.
     runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.9"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
-      - name: Check generated modules
-        run: python3 tools/build.py --check
+      - name: Generate subscriptions, README and Pages catalog
+        env:
+          TZ: Asia/Singapore
+        run: |
+          python3 tools/build.py --update-changed
+          python3 tools/build.py --check
       - name: Validate module syntax and policy
         run: python3 tools/validate.py
       - name: Run tests
@@ -32,16 +38,100 @@ jobs:
         run: node --test tests/*.test.js
       - name: Audit runtime hashes and pinned commits
         run: python3 tools/audit_scripts.py --local-only
+      - name: Collect validated generated changes
+        id: patch
+        if: github.repository == 'akiralereal/ifansclub-toolkit' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git add -- README.md docs/catalog.js profiles/*.json dist/
+          if ! git diff --cached --quiet; then
+            git diff --cached --binary > "$RUNNER_TEMP/generated.patch"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: steps.patch.outputs.changed == 'true'
+        with:
+          name: generated
+          path: ${{ runner.temp }}/generated.patch
+          retention-days: 1
+          if-no-files-found: error
 
-  publish-legacy:
+  publish:
     needs: modules
     if: github.repository == 'akiralereal/ifansclub-toolkit' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        if: needs.modules.outputs.changed == 'true'
+        with:
+          name: generated
+          path: ${{ runner.temp }}
+      - name: Publish validated output only if main is still current
+        id: publish
+        env:
+          CHANGED: ${{ needs.modules.outputs.changed }}
+        run: |
+          set -euo pipefail
+          current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Superseded by a newer commit."
+            exit 0
+          fi
+          if [[ "$CHANGED" == true ]]; then
+            git apply --index "$RUNNER_TEMP/generated.patch"
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "build: sync subscriptions, README and Pages for ${GITHUB_SHA:0:7}"
+            git push origin HEAD:refs/heads/main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  pages:
+    needs: publish
+    if: needs.publish.outputs.revision != ''
+    runs-on: ubuntu-24.04
+    concurrency: pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.publish.outputs.revision }}
+          persist-credentials: false
+      - name: Check for newer releases
+        id: latest
+        run: |
+          current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$current" == "$(git rev-parse HEAD)" ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.latest.outputs.deploy == 'true'
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v5
+        if: steps.latest.outputs.deploy == 'true'
+        id: deployment
+
+  publish-legacy:
+    needs: publish
+    if: needs.publish.outputs.revision != ''
     runs-on: ubuntu-24.04
     concurrency: shadowrocket-legacy
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
+          ref: ${{ needs.publish.outputs.revision }}
           persist-credentials: false
       - name: Publish validated modules to the compatibility repository
         env:

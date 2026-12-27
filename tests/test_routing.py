@@ -23,10 +23,10 @@ class RoutingTests(unittest.TestCase):
             data = collect(profile)
             with self.subTest(profile=name):
                 outputs = resources(profile, data)
-                if name in {"weibo", "spotify"}:
+                if not data.rules:
                     self.assertFalse(outputs)
                     continue
-                stem = "youtube-udp" if name == "youtube" else name
+                stem = name + ("-udp" if all(line.startswith("AND,") for line in data.rules) else "")
                 yaml = outputs[ROOT / "dist/mihomo" / f"{stem}.yaml"]
                 self.assertEqual(yaml.splitlines()[1], "payload:")
                 matches = []
@@ -135,6 +135,8 @@ class RoutingTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         for profile in self.profiles.values():
             for path in resources(profile, collect(profile)):
+                if "only" in profile.catalog and path.parent.name not in profile.catalog["only"]:
+                    continue
                 self.assertIn(f"/main/{path.relative_to(ROOT)})", readme)
         box = json.loads(readme.split("```json\n")[1].split("```")[0])
         config = box["route"]
