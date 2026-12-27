@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>导入模块 · iFansClub Toolkit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 16px; min-height: 100vh; min-height: 100svh;
+      display: grid; place-items: center; background: #f1f5fa; color: #14243b;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { width: min(100%, 28rem); min-width: 0; padding: clamp(20px, 6vw, 36px);
+      border-radius: 24px; background: #fff; box-shadow: 0 8px 40px #14243b0c; }
+    strong, a { color: #195bc7; }
+    h1 { margin: 12px 0 0; font-size: 1.6rem; }
+    p { margin: 8px 0 20px; }
+    .action, textarea { display: block; width: 100%; padding: 12px;
+      border: 0; border-radius: 12px; background: #edf3fc; color: inherit; }
+    .action { cursor: pointer; font: inherit; font-weight: 600; text-decoration: none; text-align: center; }
+    #open { background: #195bc7; color: white; margin-bottom: 24px; }
+    textarea { margin: 8px 0; font: 0.875rem/1.5 monospace; overflow-wrap: anywhere; resize: none; }
+    footer { margin-top: 24px; font-size: .9rem; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #101622; color: #edf3fc; }
+      main { background: #192435; }
+      .action, textarea { background: #283950; }
+      strong, a { color: #98c2ff; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <strong>iFansClub Toolkit</strong>
+    <h1 id="title">导入模块</h1>
+    <p id="hint">请从 README 选择软件和模块，并在支持 JavaScript 的浏览器中打开链接。</p>
+    <section id="module" hidden>
+      <a class="action" id="open">打开应用</a>
+      <label for="url">也可以手动添加订阅</label>
+      <textarea readonly id="url" rows="4" spellcheck="false"></textarea>
+      <button class="action" id="copy" aria-live="polite">复制订阅地址</button>
+    </section>
+    <footer><a href="https://github.com/akiralereal/ifansclub-toolkit#选择软件">← 返回软件列表</a></footer>
+  </main>
+  <script>
+    // Only accept known app and module IDs. Never forward a caller-supplied URL.
+    const apps = new Map([
+      ['shadowrocket', ['Shadowrocket', 'module', 'shadowrocket://install?module=']],
+      ['surge', ['Surge', 'sgmodule', 'surge:///install-module?url=']]
+    ]);
+    const modules = new Map([
+      ['adblock', '通用去广告'],
+      ['youtube', 'YouTube'],
+      ['spotify', 'Spotify'],
+      ['hongguo-loading-experimental', '红果短剧（测试版）']
+    ]);
+    const params = new URLSearchParams(location.search);
+    const app = params.get('app');
+    const id = params.get('module');
+    if (apps.has(app) && modules.has(id) && [...params].length === 2) {
+      const [name, extension, scheme] = apps.get(app);
+      const url = 'https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/'
+        + app + '/' + id + '.' + extension;
+      const get = key => document.getElementById(key);
+      get('title').textContent = modules.get(id);
+      get('hint').textContent = '请在 ' + name + ' 中确认导入。若没有自动跳转，请点击下方按钮。';
+      get('open').textContent = '打开 ' + name;
+      get('open').href = scheme + encodeURIComponent(url);
+      get('url').value = url;
+      get('copy').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          get('copy').textContent = '已复制';
+        } catch {
+          get('url').focus();
+          get('url').select();
+          get('copy').textContent = '请手动复制选中的地址';
+        }
+      };
+      get('module').hidden = false;
+      location.href = get('open').href;
+    }
+  </script>
+</body>
+</html>
