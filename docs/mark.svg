@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" rx="12" fill="#008361"/>
-  <path d="M6 18 33 7 22 33 17 22Z" fill="#fff" stroke="white" stroke-linejoin="round" stroke-width="2"/>
-  <path d="M15 22 33 7 18 25 14 29Z" fill="#8ff8bd"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="iFansClub">
+  <defs>
+    <linearGradient id="ink" x2=".35" y2="1">
+      <stop stop-color="#19221f"/><stop offset="1" stop-color="#080b0a"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".4" y2="1">
+      <stop stop-color="#8df8bc"/><stop offset="1" stop-color="#40d989"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#ink)"/>
+  <g fill="#fafbf7">
+    <rect x="12" y="27" width="10" height="25" rx="5"/>
+    <path d="M28 26Q28 12 42 12H55V13C55 18 51.6 21 46 21H42.5Q38 21 38 25.5V29H52V30C52 35 48.6 38 43 38H38V47a5 5 0 0 1-10 0Z"/>
+  </g>
+  <circle cx="17" cy="17" r="6" fill="url(#mint)"/>
 </svg>

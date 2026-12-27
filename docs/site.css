@@ -81,14 +81,10 @@ h2 { font-size: 22px; display: flex; gap: 9px; align-items: center }
   display: block; position: absolute; top: 9px; right: 9px;
   background: var(--button); color: var(--button-text); border-radius: 100%; padding: 1px;
 }
-.app { width: 44px; height: 44px; border-radius: 24%; box-shadow: inset 0 1px 2px #ffffff50, 0 2px 4px #17333815 }
-.shadowrocket { background: linear-gradient(150deg,#40beff,#136dff) }
-.surge { background: linear-gradient(145deg,#1265e0,#12319d) }
-.loon { background: linear-gradient(145deg,#ffab40,#ff5048) }
-.quantumultx { background: linear-gradient(145deg,#383c56,#14182a) }
-.mihomo { background: linear-gradient(145deg,#9391ff,#5452ce) }
-.singbox { background: linear-gradient(145deg,#189ace,#164777) }
-.adguardhome { background: linear-gradient(145deg,#89d887,#25a282) }
+.app, img.product { object-fit: contain; background: #fff; box-shadow: 0 0 0 1px #1733380d, 0 2px 4px #17333815 }
+.app { width: 44px; height: 44px; border-radius: 24% }
+.app.mihomo { padding: 3px }
+.app.adguardhome { padding: 4px }
 #help, #guide a, .back, noscript a { color: var(--accent); font-size: 14px; font-weight: 580 }
 #help { flex: none; min-height: 44px; margin-block: -7px }
 #guide,#note { margin: 0 0 14px; font-size: 14px; color: var(--muted) }
@@ -99,11 +95,8 @@ h2 { font-size: 22px; display: flex; gap: 9px; align-items: center }
   padding: 22px; display: grid; grid-template-columns: auto 1fr; align-items: center;
   gap: 18px 15px;
 }
-.product { width: 52px; height: 52px; padding: 6px; border-radius: 15px }
-.shield { background: #13bc821b }
-.youtube { background: #ff364012; padding: 8px }
-.spotify { background: #36ce591c }
-.hongguo { background: #ff8d381b }
+.product { width: 52px; height: 52px; border-radius: 24% }
+.shield { background: #13bc821b; padding: 6px }
 h3 { display: flex; align-items: center; gap: 9px; font-size: 19px }
 .badge { font: 600 12px/20px system-ui; letter-spacing: 0; color: var(--accent); background: var(--tint); padding: 0 7px; border-radius: 7px }
 .experimental { color: #9c4e0b; background: #fff1db }
@@ -176,7 +169,7 @@ dialog::backdrop { background: #061e1c88 }
   .app { width: 34px; height: 34px }
   h3 { font-size: 17px; gap: 6px }
   .info p { margin-top: 3px; font-size: 13px }
-  .product { width: 44px; height: 44px; border-radius: 13px }
+  .product { width: 44px; height: 44px; border-radius: 24% }
   .card { padding: 15px; gap: 14px 11px; border-radius: 16px }
   .actions { flex-wrap: wrap }
   .actions :first-child:nth-last-child(3) { flex-basis: 100% }

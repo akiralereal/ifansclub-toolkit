@@ -47,6 +47,13 @@ function icon(name, style = 'icon') {
   return svg;
 }
 
+function appIcon(name, style) {
+  const image = element('img', style + ' ' + name);
+  image.src = 'icons/' + name + '.webp';
+  image.alt = '';
+  return image;
+}
+
 let timeout;
 function notify(message) {
   clearTimeout(timeout);
@@ -89,7 +96,8 @@ function card(app, id) {
     button.onclick = () => copyLink(file, item.title);
     actions.append(button);
   }
-  container.append(icon(item.icon, 'product ' + item.icon), info, actions);
+  const artwork = item.icon === 'shield' ? icon('shield', 'product shield') : appIcon(item.icon, 'product');
+  container.append(artwork, info, actions);
   return container;
 }
 
@@ -115,7 +123,7 @@ function showCatalog() {
   for (const [app, client] of clients) {
     const button = element('button', 'client');
     button.value = app;
-    button.append(icon('app-' + app, 'app ' + app), element('span', '', client.name), icon('check', 'selected'));
+    button.append(appIcon(app, 'app'), element('span', '', client.name), icon('check', 'selected'));
     if (app === 'shadowrocket') button.append(element('span', 'short', '小火箭'));
     button.onclick = () => { location.hash = app; };
     get('clients').append(button);

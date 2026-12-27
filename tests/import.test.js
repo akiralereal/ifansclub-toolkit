@@ -95,6 +95,20 @@ test('each README shortcut adds exactly the subscriptions listed alongside it', 
   assert.ok(seen.size >= 16);
 });
 
+function checkAppIcon(name) {
+  const image = readFileSync(join(root, 'docs/icons', name + '.webp'));
+  assert.equal(image.toString('ascii', 0, 4), 'RIFF', name);
+  assert.equal(image.toString('ascii', 8, 12), 'WEBP', name);
+}
+
+test('the header, browser tab and home screen use local brand assets', () => {
+  for (const file of ['mark.svg', 'favicon-32.png', 'apple-touch-icon.png']) {
+    assert.ok(html.includes('href="' + file));
+    assert.ok(existsSync(join(root, 'docs', file)));
+  }
+  assert.ok(html.includes('src="mark.svg'));
+});
+
 test('all seven clients match the README links and available files', () => {
   const { clients, subscription } = vm.runInNewContext(catalog + '\n({ clients, subscription })');
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
@@ -103,11 +117,12 @@ test('all seven clients match the README links and available files', () => {
   const published = new Set();
   assert.equal(clients.size, 7);
   for (const [app, client] of clients) {
-    assert.ok(html.includes('id="app-' + app + '"'));
+    checkAppIcon(app);
     assert.ok(readme.includes('](#' + client.anchor + ')'));
     for (const id of client.ids) {
       const item = subscription(app, id);
-      assert.ok(html.includes('id="' + item.icon + '"'));
+      if (item.icon === 'shield') assert.ok(html.includes('id="shield"'));
+      else checkAppIcon(item.icon);
       for (const file of item.files) {
         const path = new URL(file.url).pathname.split('/main/')[1];
         assert.ok(path.startsWith('dist/' + app + '/' + id + '.'));
