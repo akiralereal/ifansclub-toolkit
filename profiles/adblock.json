@@ -12,6 +12,7 @@
   "catalog": {
     "title": "通用去广告",
     "order": 10,
-    "tag": "AdBlock"
+    "tag": "AdBlock",
+    "routing_note": "含微博开屏"
   }
 }
