@@ -147,6 +147,20 @@ def _merge_rules(lines: Iterable[str]) -> tuple[str, ...]:
     return tuple(merged)
 
 
+def parse_script(line: str) -> tuple[str, dict[str, str]]:
+    name, payload = line.split("=", 1)
+    fields: dict[str, str] = {}
+    for item in payload.split(","):
+        if "=" not in item:
+            raise ModuleError(f"invalid Script option in {name!r}: {item}")
+        key, value = item.split("=", 1)
+        key = key.strip()
+        if not key or key in fields:
+            raise ModuleError(f"invalid or repeated Script option in {name!r}: {key}")
+        fields[key] = value.strip()
+    return name.strip(), fields
+
+
 def _merge_scripts(lines: Iterable[str]) -> tuple[str, ...]:
     merged: list[str] = []
     by_name: dict[str, str] = {}
@@ -204,8 +218,9 @@ def collect(profile: Profile) -> ModuleData:
     )
 
 
-def render(profile: Profile) -> str:
-    data = collect(profile)
+def render(profile: Profile, data: ModuleData | None = None) -> str:
+    if data is None:
+        data = collect(profile)
     lines = [
         f"#!name={profile.name}",
         f"#!desc=更新时间：{profile.updated} | {profile.description}",

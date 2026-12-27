@@ -1,5 +1,7 @@
 # iFansClub Toolkit
 
+[Shadowrocket 模块](#shadowrocket-模块) · [Surge 和 Loon 测试版](#surge-和-loon-beta)
+
 ## Shadowrocket 模块
 
 已通过 `shadowrocket-toolkit` 订阅的用户可以继续使用原链接，无需重复添加。新用户请使用下方链接。
@@ -34,9 +36,26 @@ https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadow
 Beta 阶段，广告拦截与自动续播仍需持续验证；如出现持续转圈、黑屏或无法续播，请关闭此模块，重新应用配置并重开红果。
 规则也会影响其他 App 对相同广告域名的请求。
 
-## 使用
-
 导入订阅后重新应用配置。需要处理 HTTPS 响应的功能必须开启 HTTPS 解密，并信任自己设备生成的 Shadowrocket CA 证书。
+
+## Surge 和 Loon (Beta)
+
+长按或右键复制下表中对应的链接，在 Surge 的「模块」或 Loon 的「插件」中通过 URL 添加。两端均为测试版，尚未完成实机验证。
+
+| 功能 | Surge 模块 | Loon 插件 |
+| --- | --- | --- |
+| 通用去广告（含微博开屏） | [Surge 模块](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/adblock.sgmodule) | [Loon 插件](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/adblock.plugin) |
+| YouTube | [Surge 模块](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/youtube.sgmodule) | [Loon 插件](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/youtube.plugin) |
+| Spotify | [Surge 模块](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/spotify.sgmodule) | [Loon 插件](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/spotify.plugin) |
+| 红果短剧 | [Surge 模块](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/hongguo-loading-experimental.sgmodule) | [Loon 插件](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/hongguo-loading-experimental.plugin) |
+
+- 按需启用复写、脚本和 HTTPS 解密（MitM）。只信任自己在对应客户端生成的证书。
+- 红果只启用一个版本。若启动时一直转圈、黑屏或无法续播，请停用并重开 App。
+- Loon 使用精确域名规则，未带入 `extended-matching`。遇到直接连接 IP 的请求时，拦截效果可能不同。
+
+## 规则与脚本
+
+三个客户端共用 `profiles/` 和 `src/` 下的规则。修改后运行 `python3 tools/build.py`，生成的订阅分别位于 `dist/shadowrocket/`、`dist/surge/` 和 `dist/loon/`。请勿直接编辑生成文件。
 
 所有运行脚本均镜像在本仓并固定到不可变提交，不直接加载其他仓库的脚本。第三方来源与许可证保存在 `third_party`。
 

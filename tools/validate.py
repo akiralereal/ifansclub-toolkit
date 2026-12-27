@@ -5,7 +5,8 @@ import re
 import sys
 from pathlib import Path
 
-from modulelib import ModuleData, ModuleError, all_profiles, collect, render
+from modulelib import ModuleData, ModuleError, all_profiles, collect, parse_script
+from targets import artifacts
 from hostscope import host_pattern_is_covered, https_host_patterns
 
 
@@ -100,17 +101,6 @@ def validate_header_rewrite(line: str) -> None:
         raise ModuleError(f"invalid Header Rewrite regex {parts[1]!r}: {error}") from error
 
 
-def parse_script(line: str) -> tuple[str, dict[str, str]]:
-    name, payload = line.split("=", 1)
-    fields: dict[str, str] = {}
-    for item in payload.split(","):
-        if "=" not in item:
-            raise ModuleError(f"invalid Script option in {name!r}: {item}")
-        key, value = item.split("=", 1)
-        fields[key.strip()] = value.strip()
-    return name.strip(), fields
-
-
 def validate_script(line: str) -> None:
     name, fields = parse_script(line)
     required = {"type", "pattern", "script-path"}
@@ -196,9 +186,10 @@ def main() -> int:
             data = collect(profile)
             warnings = validate_data(data)
             total_warnings += len(warnings)
-            validate_rendered(profile.output, render(profile))
+            for path, content in artifacts(profile, data).items():
+                validate_rendered(path, content)
             print(
-                f"ok {profile.output.name}: "
+                f"ok {profile.path.stem}: "
                 f"{len(data.rules)} rules, "
                 f"{len(data.header_rewrites)} header rewrites, "
                 f"{len(data.rewrites)} rewrites, "

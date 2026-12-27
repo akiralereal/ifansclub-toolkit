@@ -7,7 +7,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from modulelib import ModuleError, Profile, all_profiles, render
+from modulelib import ROOT, ModuleError, Profile, all_profiles, collect
+from targets import artifacts
 
 
 def update_profile_dates(
@@ -44,7 +45,7 @@ def update_profile_dates(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build Shadowrocket modules")
+    parser = argparse.ArgumentParser(description="Build Shadowrocket, Surge and Loon subscriptions")
     parser.add_argument(
         "--check",
         action="store_true",
@@ -77,16 +78,16 @@ def main() -> int:
 
         stale: list[str] = []
         for profile in profiles:
-            content = render(profile)
-            if args.check:
-                if not profile.output.exists() or profile.output.read_text(encoding="utf-8") != content:
-                    stale.append(str(profile.output.relative_to(profile.output.parents[1])))
-                continue
-
-            profile.output.parent.mkdir(parents=True, exist_ok=True)
-            with profile.output.open("w", encoding="utf-8", newline="\n") as output_file:
-                output_file.write(content)
-            print(f"built {profile.output}")
+            for path, content in artifacts(profile, collect(profile)).items():
+                encoded = content.encode("utf-8")
+                if path.is_file() and path.read_bytes() == encoded:
+                    continue
+                if args.check:
+                    stale.append(str(path.relative_to(ROOT)))
+                    continue
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(encoded)
+                print(f"built {path}")
 
         if stale:
             print("stale generated files:", file=sys.stderr)

@@ -96,11 +96,15 @@ class AuditTests(unittest.TestCase):
                 validate_runtime_references(self.root, self.payload)
         self.reference_path.unlink()
         (self.root / "dist").mkdir()
-        (self.root / "dist/test.module").write_text(
-            f"sample=script-path=https://raw.githubusercontent.com/owner/mirror/{'c' * 40}/{self.path}\n"
-        )
-        with self.assertRaisesRegex(ValueError, "does not match lockfile"):
-            validate_runtime_references(self.root, self.payload)
+        for name in ("test.module", "surge/test.sgmodule", "loon/test.plugin"):
+            path = self.root / "dist" / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(
+                f"sample=script-path=https://raw.githubusercontent.com/owner/mirror/{'c' * 40}/{self.path}\n"
+            )
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "does not match lockfile"):
+                validate_runtime_references(self.root, self.payload)
+            path.unlink()
 
     def test_paths_cannot_escape_repository(self):
         for relative_path in ("../private.js", "/tmp/private.js"):

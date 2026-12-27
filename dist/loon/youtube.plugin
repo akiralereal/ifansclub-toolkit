@@ -1,0 +1,19 @@
+#!name=iFansClub - Youtube (Beta)
+#!desc=更新时间：2026-11-12 | 去广告、画中画与后台播放
+
+[Rule]
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+
+[Rewrite]
+(^https?://[\w-]+\.googlevideo\.com/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) 302 $1$2$3
+^https?://[\w-]+\.googlevideo\.com/(?!(?:dclk_video_ads|videoplayback\?)).+&oad reject-200
+^https?://(?:www|s)\.youtube\.com/api/stats/ads reject-200
+^https?://(?:www|s)\.youtube\.com/(?:pagead|ptracking) reject-200
+^https?://s\.youtube\.com/api/stats/qoe\?adcontext reject-200
+
+[Script]
+http-response ^https://youtubei\.googleapis\.com/youtubei/v1/(?:browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch)/?(?:[?#]|$) script-path=https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/0936bba72921a671409a162895147aba320c5c02/scripts/youtube-response.js,tag=youtube_response,requires-body=true,binary-body-mode=true,argument="{}"
+
+[MitM]
+hostname = -redirector*.googlevideo.com,*.googlevideo.com,s.youtube.com,www.youtube.com,youtubei.googleapis.com

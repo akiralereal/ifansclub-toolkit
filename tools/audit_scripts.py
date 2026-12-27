@@ -85,7 +85,9 @@ def validate_runtime_references(root: Path, payload: dict) -> int:
         r"([^/]+)/([^\s,]+)"
     )
     checked = 0
-    paths = sorted((root / "src").glob("**/*.list")) + sorted((root / "dist").rglob("*.module"))
+    paths = sorted((root / "src").rglob("*.list"))
+    for suffix in (".module", ".sgmodule", ".plugin"):
+        paths.extend(sorted((root / "dist").rglob("*" + suffix)))
     for path in paths:
         for line in read_entries(path):
             for match in reference.finditer(line):
