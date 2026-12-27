@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain": [
+        "ads3-normal-lf.zijieapi.com",
+        "ads5-normal-lf.zijieapi.com"
+      ],
+      "network": [
+        "udp"
+      ]
+    },
+    {
+      "domain": [
+        "ads3-normal.zijieapi.com",
+        "ads5-normal.zijieapi.com",
+        "api-access.pangolin-sdk-toutiao-b.com",
+        "api-access.pangolin-sdk-toutiao.com",
+        "api-access.pangolin-sdk-toutiao1.com",
+        "api-access.pangolin-sdk-toutiao2.com",
+        "api-access.pangolin-sdk-toutiao3.com",
+        "api-access.pangolin-sdk-toutiao4.com",
+        "api-access.pangolin-sdk-toutiao5.com",
+        "gromore.pangolin-sdk-toutiao.com",
+        "lf3-ad-union-sdk.pglstatp-toutiao.com",
+        "lf6-ad-union-sdk.pglstatp-toutiao.com",
+        "p3-ad-sign.byteimg.com",
+        "p6-ad-sign.byteimg.com",
+        "p9-ad-sign.byteimg.com"
+      ]
+    }
+  ]
+}

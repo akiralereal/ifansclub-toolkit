@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from modulelib import ModuleData, ModuleError, all_profiles, collect, parse_script
+from routing import parse_route
 from targets import artifacts
 from hostscope import host_pattern_is_covered, https_host_patterns
 
@@ -42,22 +43,11 @@ HIGH_RISK = re.compile(
     r"safebrowsing|virusinfo)",
     re.IGNORECASE,
 )
-EXACT_DOMAIN_REJECT = re.compile(
-    r"^DOMAIN,(?:[a-z0-9-]+\.)+[a-z0-9-]+,REJECT,extended-matching$"
-)
-SCOPED_UDP_REJECT = re.compile(
-    r"^AND,\(\((?:DOMAIN|DOMAIN-SUFFIX),"
-    r"(?:[a-z0-9-]+\.)+[a-z0-9-]+\),"
-    r"\(PROTOCOL,UDP\)\),(?:REJECT|REJECT-NO-DROP)$"
-)
 INLINE_RESPONSE_SCRIPT = "script-response-body"
 
 
 def validate_rule(line: str) -> None:
-    if not SCOPED_UDP_REJECT.fullmatch(line) and not EXACT_DOMAIN_REJECT.fullmatch(
-        line
-    ):
-        raise ModuleError(f"unsupported or unscoped Rule entry: {line}")
+    parse_route(line)
 
 
 def validate_rewrite(line: str) -> None:

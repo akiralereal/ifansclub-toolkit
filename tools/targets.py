@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from quantumultx import resources as qx_resources
+from routing import resources as routing_resources
 from modulelib import ROOT, ModuleData, ModuleError, Profile, parse_script, render
 
 
@@ -114,4 +115,5 @@ def artifacts(profile: Profile, data: ModuleData) -> dict[Path, str]:
     outputs[ROOT / "dist/surge" / f"{stem}.sgmodule"] = _render(profile, data, loon=False)
     outputs[ROOT / "dist/loon" / f"{stem}.plugin"] = _render(profile, data, loon=True)
     outputs.update(qx_resources(profile, data))
+    outputs.update(routing_resources(profile, data))
     return outputs

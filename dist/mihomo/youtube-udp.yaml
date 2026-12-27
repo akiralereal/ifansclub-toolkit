@@ -1,0 +1,4 @@
+# iFansClub Toolkit · youtube-udp (Beta) · classical
+payload:
+  - AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,UDP))
+  - AND,((DOMAIN,youtubei.googleapis.com),(NETWORK,UDP))

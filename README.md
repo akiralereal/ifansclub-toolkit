@@ -1,6 +1,6 @@
 # iFansClub Toolkit
 
-[Shadowrocket 模块](#shadowrocket-模块) · [Surge 和 Loon 测试版](#surge-和-loon-beta) · [Quantumult X 测试版](#quantumult-x-beta)
+[Shadowrocket 模块](#shadowrocket-模块) · [Surge 和 Loon 测试版](#surge-和-loon-beta) · [Quantumult X 测试版](#quantumult-x-beta) · [Mihomo 和 sing-box 规则集](#mihomo-和-sing-box-beta)
 
 ## Shadowrocket 模块
 
@@ -68,9 +68,66 @@ Beta 阶段，广告拦截与自动续播仍需持续验证；如出现持续转
 - 当前使用精确域名匹配。YouTube 和红果各有两条仅限特定域名的 UDP 规则无法等价转换，已省略。使用 QUIC 时部分请求可能跳过重写。订阅不会关闭全局 UDP 或拦截整个视频域名。
 - 红果只启用一个版本。以上资源已做自动化测试，尚未完成 Quantumult X 实机验证。
 
+## Mihomo 和 sing-box (Beta)
+
+只想拦截常见广告域名时，添加「通用去广告」即可。下面的链接是路由规则集，需要在现有配置中引用并指定拒绝动作。无需 HTTPS 解密或证书。
+
+| 规则集 | Mihomo（Clash Meta） | sing-box | 匹配范围 |
+| --- | --- | --- | --- |
+| 通用去广告 | [YAML](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/adblock.yaml) | [JSON](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/adblock.json) | 精确广告域名，含微博开屏 |
+| 红果 · 纯域名版 | [YAML](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/hongguo-experimental.yaml) | [JSON](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/hongguo-experimental.json) | 17 个精确域名 |
+| 红果 · 保留部分 TCP | [YAML](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/hongguo-loading-experimental.yaml) | [JSON](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/hongguo-loading-experimental.json) | 15 个精确域名，另 2 个广告接口域名仅匹配 UDP |
+| YouTube · 仅限 UDP | [YAML](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/youtube-udp.yaml) | [JSON](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/youtube-udp.json) | 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com` 的 UDP |
+
+- 红果两个版本只选一个。纯域名版可能影响启动和续播，出现问题时请停用。规则按目标域名匹配，也可能影响其他 App。
+- YouTube 规则用于尝试让 QUIC 回落到 TCP，不能单独去除视频广告或启用后台播放。
+- 只转换分流规则。URL 重写、脚本、模拟响应和 `extended-matching` 不会转为整域拦截。Spotify 没有适用的分流规则。
+
+### Mihomo 示例
+
+将提供者合并到 `rule-providers`，把拒绝规则放在可能提前匹配的直连、代理和 `MATCH` 规则之前。每个规则集使用独立的名称和缓存路径。
+
+```yaml
+rule-providers:
+  ifans-adblock-beta:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/adblock.yaml
+    path: ./ruleset/ifans-adblock-beta.yaml
+    interval: 86400
+rules:
+  - RULE-SET,ifans-adblock-beta,REJECT
+```
+
+### sing-box 示例（1.14+）
+
+合并下列配置片段，保留已有的路由和出站设置。将拒绝规则放在其他可能命中的路由之前。若已有 HTTP 客户端，可以在 `http_client` 中引用其标签。
+
+```json
+{
+  "http_clients": [{"tag": "ifans-fetch"}],
+  "route": {
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "ifans-adblock-beta",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/adblock.json",
+        "http_client": "ifans-fetch",
+        "update_interval": "24h"
+      }
+    ],
+    "rules": [
+      {"rule_set": "ifans-adblock-beta", "action": "reject"}
+    ]
+  }
+}
+```
+
 ## 规则与脚本
 
-四个客户端共用 `profiles/` 和 `src/` 下的规则。修改后运行 `python3 tools/build.py`，生成的订阅分别位于 `dist/shadowrocket/`、`dist/surge/`、`dist/loon/` 和 `dist/quantumultx/`。请勿直接编辑生成文件。
+六个目标共用 `profiles/` 和 `src/` 下的规则。修改后运行 `python3 tools/build.py`，生成的订阅分别位于 `dist/shadowrocket/`、`dist/surge/`、`dist/loon/`、`dist/quantumultx/`、`dist/mihomo/` 和 `dist/singbox/`。请勿直接编辑生成文件。
 
 所有运行脚本均镜像在本仓并固定到不可变提交，不直接加载其他仓库的脚本。第三方来源与许可证保存在 `third_party`。
 

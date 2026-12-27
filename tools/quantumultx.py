@@ -6,6 +6,7 @@ from pathlib import Path
 
 from modulelib import ROOT, ModuleData, ModuleError, Profile, parse_script
 from qx_runtime import WRAPPED
+from routing import parse_route
 
 DIR = ROOT / "dist/quantumultx"
 REPOSITORY = "akiralereal/ifansclub-toolkit"
@@ -13,9 +14,6 @@ RUNTIME_COMMIT = "094692e9a01ffd323ffc891914519c40ed24c18a"
 
 # QX rewrite URLs do not set $argument. Only omit known script defaults.
 DEFAULT_ARGUMENTS = {"tieba-proto.js": "per_filter_video_thread=0", "youtube-response.js": "{}"}
-SCOPED_UDP = re.compile(
-    r"AND,\(\((?:DOMAIN|DOMAIN-SUFFIX),([a-z0-9.-]+)\),\(PROTOCOL,UDP\)\),REJECT"
-)
 
 
 def _script(line: str) -> str:
@@ -46,15 +44,14 @@ def resources(profile: Profile, data: ModuleData) -> dict[Path, str]:
     title = f"# {profile.name} (Beta) · Quantumult X"
     filters, rewrites, skipped = [], [], []
     for line in data.rules:
-        udp = SCOPED_UDP.fullmatch(line)
-        if udp:
-            # Never turn a scoped UDP restriction into a whole-host rejection.
-            skipped.append(udp[1])
-            continue
-        match = re.fullmatch(r"DOMAIN,([a-z0-9.-]+),REJECT,extended-matching", line)
-        if not match:
+        route = parse_route(line)
+        if route.action != "REJECT":
             raise ModuleError(f"unsupported Quantumult X rule: {line}")
-        filters.append(f"host, {match[1]}, reject")
+        if route.udp:
+            # Never turn a scoped UDP restriction into a whole-host rejection.
+            skipped.append(route.domain)
+            continue
+        filters.append(f"host, {route.domain}, reject")
     notes = [f"# {profile.updated} | {profile.description}"]
     if skipped:
         notes.append("# 未转换仅限 UDP 的规则：" + ", ".join(skipped))

@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "googlevideo.com"
+      ],
+      "network": [
+        "udp"
+      ]
+    },
+    {
+      "domain": [
+        "youtubei.googleapis.com"
+      ],
+      "network": [
+        "udp"
+      ]
+    }
+  ]
+}
