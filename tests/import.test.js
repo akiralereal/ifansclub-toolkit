@@ -58,3 +58,36 @@ test('invalid, duplicate and extra parameters cannot trigger an import', () => {
     assert.ok(elements.module.hidden);
   }
 });
+
+test('each README shortcut adds exactly the subscriptions listed alongside it', () => {
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  const refs = new Map([...readme.matchAll(/^\[([\w-]+)\]: (\S+)$/gm)].map(m => [m[1], m[2]]));
+  const seen = new Set();
+  for (const line of readme.split('\n')) {
+    const match = line.match(/\[(?:一键)?导入\]\[([\w-]+)\]/);
+    if (!match) continue;
+    const key = match[1];
+    const link = new URL(refs.get(key));
+    seen.add(key);
+    const manual = [...line.matchAll(/\]\((https:\/\/raw\.githubusercontent\.com\/[^)]+)\)/g)].map(m => m[1]);
+    if (key.startsWith('loon-')) {
+      assert.equal(link.origin + link.pathname, 'https://www.nsloon.com/openloon/import');
+      assert.deepEqual([link.searchParams.get('plugin')], manual);
+    } else if (key.startsWith('quantumultx-')) {
+      assert.equal(link.origin + link.pathname, 'https://quantumult.app/x/open-app/add-resource');
+      const entries = JSON.parse(link.searchParams.get('remote-resource'));
+      const expected = {};
+      for (const url of manual) {
+        expected[url.endsWith('.list') ? 'filter_remote' : 'rewrite_remote'] = [url];
+      }
+      for (const kind in entries) {
+        entries[kind] = entries[kind].map(item => item.split(',')[0]);
+      }
+      assert.deepEqual(entries, expected);
+    } else {
+      assert.equal(link.origin + link.pathname, 'https://akiralereal.github.io/ifansclub-toolkit/');
+      assert.deepEqual([visit(link.search).elements.url.value], manual);
+    }
+  }
+  assert.equal(seen.size, 16);
+});

@@ -22,7 +22,7 @@
       border: 0; border-radius: 12px; background: #edf3fc; color: inherit; }
     .action { cursor: pointer; font: inherit; font-weight: 600; text-decoration: none; text-align: center; }
     #open { background: #195bc7; color: white; margin-bottom: 24px; }
-    textarea { margin: 8px 0; font: 0.875rem/1.5 monospace; overflow-wrap: anywhere; resize: none; }
+    textarea { margin: 8px 0; font: 0.875rem/1.5 monospace; word-break: break-all; resize: none; }
     footer { margin-top: 24px; font-size: .9rem; }
     @media (prefers-color-scheme: dark) {
       body { background: #101622; color: #edf3fc; }
@@ -40,7 +40,7 @@
     <section id="module" hidden>
       <a class="action" id="open">打开应用</a>
       <label for="url">也可以手动添加订阅</label>
-      <textarea readonly id="url" rows="4" spellcheck="false"></textarea>
+      <textarea readonly id="url" rows="6" spellcheck="false"></textarea>
       <button class="action" id="copy" aria-live="polite">复制订阅地址</button>
     </section>
     <footer><a href="https://github.com/akiralereal/ifansclub-toolkit#选择软件">← 返回软件列表</a></footer>
