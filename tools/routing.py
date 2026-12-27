@@ -72,7 +72,20 @@ def resources(profile: Profile, data: ModuleData) -> dict[Path, str]:
     stem = profile.output.stem
     if all(route.udp for route in routes):
         stem += "-udp"
-    return {
+    outputs = {
         ROOT / "dist/mihomo" / f"{stem}.yaml": _mihomo(stem, routes),
         ROOT / "dist/singbox" / f"{stem}.json": _singbox(routes),
     }
+    # DNS has no access to the destination transport. Bare domain names
+    # preserve exact matches, whereas ||example.org^ would include children.
+    domains = [route.domain for route in routes if not route.udp and not route.suffix]
+    if domains:
+        lines = [
+            f"! Title: iFansClub Toolkit · {stem} (Beta)",
+            f"! Version: {profile.updated}",
+            "! AdGuard Home · 精确域名",
+            "",
+            *domains,
+        ]
+        outputs[ROOT / "dist/adguardhome" / f"{stem}.txt"] = "\n".join(lines) + "\n"
+    return outputs

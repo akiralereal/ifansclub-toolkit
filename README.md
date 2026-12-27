@@ -1,6 +1,6 @@
 # iFansClub Toolkit
 
-[Shadowrocket 模块](#shadowrocket-模块) · [Surge 和 Loon 测试版](#surge-和-loon-beta) · [Quantumult X 测试版](#quantumult-x-beta) · [Mihomo 和 sing-box 规则集](#mihomo-和-sing-box-beta)
+[Shadowrocket 模块](#shadowrocket-模块) · [Surge 和 Loon 测试版](#surge-和-loon-beta) · [Quantumult X 测试版](#quantumult-x-beta) · [Mihomo 和 sing-box 规则集](#mihomo-和-sing-box-beta) · [AdGuard Home](#adguard-home-beta)
 
 ## Shadowrocket 模块
 
@@ -125,9 +125,22 @@ rules:
 }
 ```
 
+## AdGuard Home (Beta)
+
+在 AdGuard Home 的「过滤器」→「DNS 黑名单」中添加自定义列表，粘贴下面的订阅链接并启用。建议先添加通用列表，再按需选择一个红果版本。无需证书或 HTTPS 解密。
+
+| 订阅 | 拦截范围 |
+| --- | --- |
+| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/adblock.txt) | 精确广告域名，含微博开屏 |
+| [红果 · 精简版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/hongguo-loading-experimental.txt) | 省略仅限制 UDP 的两个广告接口域名，建议先试此版 |
+| [红果 · 扩展版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/hongguo-experimental.txt) | 额外拦截 `ads3-normal-lf.zijieapi.com` 和 `ads5-normal-lf.zijieapi.com`，可能影响启动或续播 |
+
+- 每行只匹配列出的域名，不自动包含其子域名。使用此 DNS 的其他设备和应用也可能受到影响。两个红果版本无需同时启用。
+- DNS 无法区分应用访问的 URL 路径或后续连接使用的传输协议。此处只收录无条件拒绝的精确域名，省略 UDP 限制、重写和脚本。YouTube 和 Spotify 没有独立的 DNS 列表。
+
 ## 规则与脚本
 
-六个目标共用 `profiles/` 和 `src/` 下的规则。修改后运行 `python3 tools/build.py`，生成的订阅分别位于 `dist/shadowrocket/`、`dist/surge/`、`dist/loon/`、`dist/quantumultx/`、`dist/mihomo/` 和 `dist/singbox/`。请勿直接编辑生成文件。
+七个目标共用 `profiles/` 和 `src/` 下的规则。修改后运行 `python3 tools/build.py`，生成的订阅分别位于 `dist/shadowrocket/`、`dist/surge/`、`dist/loon/`、`dist/quantumultx/`、`dist/mihomo/`、`dist/singbox/` 和 `dist/adguardhome/`。请勿直接编辑生成文件。
 
 所有运行脚本均镜像在本仓并固定到不可变提交，不直接加载其他仓库的脚本。第三方来源与许可证保存在 `third_party`。
 

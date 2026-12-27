@@ -44,7 +44,7 @@ class TargetTests(unittest.TestCase):
                 self.assertEqual(path.read_bytes(), content.encode())
                 if path != profile.output and path.suffix != ".json":
                     self.assertIn("(Beta)", content.splitlines()[0])
-        for folder in ("shadowrocket", "loon", "surge", "quantumultx", "mihomo", "singbox"):
+        for folder in ("shadowrocket", "loon", "surge", "quantumultx", "mihomo", "singbox", "adguardhome"):
             found = {p for p in (ROOT / "dist" / folder).iterdir()
                      if p.is_file() and not p.name.startswith(".")}
             self.assertEqual(found, {p for p in expected if p.parent.name == folder})

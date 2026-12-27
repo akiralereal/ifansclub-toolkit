@@ -80,6 +80,47 @@ class RoutingTests(unittest.TestCase):
         self.assertFalse(matches("adblock", "cdn.ad-scope.com", "tcp"))
         self.assertFalse(matches("adblock", "m5.amap.com", "tcp"))
 
+    def test_adguard_home_preserves_only_exact_unconditional_rejects(self):
+        for name, profile in self.profiles.items():
+            with self.subTest(profile=name):
+                data = collect(profile)
+                path = ROOT / "dist/adguardhome" / f"{name}.txt"
+                domains = [line.split(",")[1] for line in data.rules if line.startswith("DOMAIN,")]
+                if not domains:
+                    self.assertNotIn(path, resources(profile, data))
+                    self.assertFalse(path.exists())
+                    continue
+                rows = resources(profile, data)[path].splitlines()
+                self.assertTrue(rows[0].startswith("! Title: "))
+                self.assertIn("(Beta)", rows[0])
+                self.assertIn(f"! Version: {profile.updated}", rows)
+                entries = [row for row in rows if row and not row.startswith("!")]
+                self.assertEqual(entries, domains)
+                self.assertEqual(len(entries), len(set(entries)))
+
+    def test_adguard_home_does_not_promote_scoped_rules_or_mitm(self):
+        profile = self.profiles["adblock"]
+        data = replace(collect(profile), rules=(
+            "DOMAIN,ads.example.com,REJECT,extended-matching",
+            "AND,((DOMAIN,api.example.com),(PROTOCOL,UDP)),REJECT",
+            "AND,((DOMAIN-SUFFIX,video.example.com),(PROTOCOL,UDP)),REJECT",
+        ), hostnames=("*.example.com",))
+        path = ROOT / "dist/adguardhome/adblock.txt"
+        text = resources(profile, data)[path]
+        self.assertEqual(text.split("\n\n", 1)[1], "ads.example.com\n")
+        self.assertNotIn(path, resources(profile, replace(data, rules=data.rules[1:])))
+
+    def test_adguard_home_hongguo_variants(self):
+        folder = ROOT / "dist/adguardhome"
+        def domains(stem):
+            lines = (folder / (stem + ".txt")).read_text().splitlines()
+            return {line for line in lines if line and not line.startswith("!")}
+
+        lite = domains("hongguo-loading-experimental")
+        full = domains("hongguo-experimental")
+        self.assertTrue(lite < full)
+        self.assertEqual(full - lite, {"ads3-normal-lf.zijieapi.com", "ads5-normal-lf.zijieapi.com"})
+
     def test_unsupported_rules_and_empty_sets(self):
         profile = self.profiles["adblock"]
         data = collect(profile)
