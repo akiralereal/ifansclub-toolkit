@@ -6,7 +6,9 @@ const vm = require('node:vm');
 
 const root = join(__dirname, '..');
 const html = readFileSync(join(root, 'docs/index.html'), 'utf8');
-const script = new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
+const catalog = readFileSync(join(root, 'docs/catalog.js'), 'utf8');
+const site = readFileSync(join(root, 'docs/site.js'), 'utf8');
+const script = new vm.Script([catalog, site, 'openModule()'].join('\n'));
 
 function visit(search, clipboard) {
   const location = { search };
@@ -51,7 +53,7 @@ test('the import page selects the address when clipboard access is unavailable',
 
 test('invalid, duplicate and extra parameters cannot trigger an import', () => {
   for (const query of ['', 'app=surge', 'app=constructor&module=adblock', 'app=surge&module=../x',
-    'app=surge&module=adblock&module=youtube', 'app=shadowrocket&module=adblock&url=https://example.org']) {
+    'app=surge&module=adblock&module=youtube', 'app=loon&module=adblock', 'app=shadowrocket&module=adblock&url=https://example.org']) {
     const { location, elements } = visit('?' + query);
     assert.equal(location.href, undefined);
     assert.equal(elements.open.href, undefined);
@@ -90,4 +92,39 @@ test('each README shortcut adds exactly the subscriptions listed alongside it', 
     }
   }
   assert.equal(seen.size, 16);
+});
+
+test('all seven clients match the README links and available files', () => {
+  const { clients, subscription } = vm.runInNewContext(catalog + '\n({ clients, subscription })');
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  const expected = new Set(readme.match(/https:\/\/raw\.githubusercontent\.com\/akiralereal\/ifansclub-toolkit\/main\/dist\/[\w./-]+/g));
+  const refs = new Map([...readme.matchAll(/^\[([\w-]+)\]: (\S+)$/gm)].map(m => [m[1], m[2]]));
+  const published = new Set();
+  assert.equal(clients.size, 7);
+  for (const [app, client] of clients) {
+    assert.ok(html.includes('id="app-' + app + '"'));
+    assert.ok(readme.includes('](#' + client.anchor + ')'));
+    for (const id of client.ids) {
+      const item = subscription(app, id);
+      assert.ok(html.includes('id="' + item.icon + '"'));
+      for (const file of item.files) {
+        const path = new URL(file.url).pathname.split('/main/')[1];
+        assert.ok(path.startsWith('dist/' + app + '/' + id + '.'));
+        assert.ok(existsSync(join(root, path)));
+        published.add(file.url);
+      }
+      const key = app + '-' + id;
+      const shortcut = refs.get(key);
+      if (client.scheme) {
+        assert.equal(visit(new URL(shortcut).search).location.href, item.href);
+      } else {
+        assert.equal(item.href, shortcut, key);
+      }
+      refs.delete(key);
+    }
+  }
+  assert.equal(refs.size, 0);
+  assert.deepEqual(published, expected);
+  assert.equal(subscription('shadowrocket', 'weibo'), undefined);
+  assert.equal(subscription('adguardhome', 'spotify'), undefined);
 });

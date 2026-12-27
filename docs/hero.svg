@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" fill="none">
+  <defs>
+    <linearGradient id="wing" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#44d9a2"/><stop offset="1" stop-color="#9af6be"/>
+    </linearGradient>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#137960" opacity=".6"/>
+    </pattern>
+    <path id="shine" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/>
+    <path id="cloud" d="M0 35 Q-3 19 16 18 C20-5 53-6 60 17 Q80 12 83 35Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="white" stroke="#89cdb6" stroke-width="1.7">
+      <use href="#cloud" transform="translate(93 22) scale(.8)"/>
+      <use href="#cloud" transform="translate(408 131) scale(1.29)"/>
+      <use href="#cloud" transform="translate(12 168) scale(.62)"/>
+      <path d="M410 187h35m7 0h10M77 57h40"/>
+    </g>
+    <path d="M-18 104C52 162 153 175 139 119C125 73 45 136 146 169Q178 179 230 146" stroke="#28a888" stroke-width="2.5" stroke-dasharray="6 8"/>
+    <g stroke="#144c43" stroke-width="3">
+      <path fill="#31bc8e" d="M167 111L426 58L260 150Z"/>
+      <path fill="url(#dots)" stroke="none" d="M186 115L335 86L235 135Z"/>
+      <!-- Ears, headphones and head -->
+      <g transform="rotate(-10 284 102)">
+        <path d="M232 86C225-3 340-4 336 88" stroke-width="12"/>
+        <path d="M232 86C225-3 340-4 336 88" stroke="#65dfa9" stroke-width="6"/>
+        <rect x="323" y="74" width="23" height="34" rx="10" fill="#23be91"/>
+        <path d="M233 82Q229 64 234 42Q236 34 244 39L264 52Q283 47 302 52L323 39Q331 35 331 46L331 79C353 120 316 130 282 131C232 131 218 112 233 82Z" fill="#fffef6"/>
+        <path d="M239 65L240 48L253 57M313 57L325 48L325 65" stroke="none" fill="#ffac97"/>
+        <path d="M235 108Q249 123 295 119Q322 116 333 101Q328 130 282 129Q244 129 235 108Z" fill="#d4eee6" stroke="none"/>
+        <g fill="#123831" stroke="none">
+          <ellipse cx="274" cy="83" rx="4" ry="6"/><ellipse cx="313" cy="83" rx="4" ry="6"/>
+        </g>
+        <path d="M285 91Q289 98 294 90Q298 98 303 91"/>
+        <path d="M293 88h2" stroke-width="4"/>
+        <path d="M262 93h7m48 0h6" stroke="#ffac97" stroke-width="6"/>
+        <path d="M226 73Q241 67 246 76Q251 86 248 105Q245 113 230 108Q215 92 226 73" fill="#1ba47a"/>
+        <rect x="216" y="73" width="23" height="35" rx="10" fill="#79edb8"/>
+        <path d="M223 82v14" stroke="white" stroke-width="4"/>
+      </g>
+      <!-- Folded paper plane -->
+      <path d="M244 137L426 58L245 199Z" fill="#14a77c"/>
+      <path d="M245 199L268 146L426 58Z" fill="#13735d"/>
+      <path d="M268 146L426 58L354 190Z" fill="url(#wing)"/>
+      <path d="M281 146L411 72L352 179Z" stroke="none" fill="url(#dots)" opacity=".4"/>
+      <path d="M269 146L426 58L315 150Z" stroke="none" fill="#baffd7" opacity=".65"/>
+      <path d="M268 146L426 58L354 190Z"/>
+      <path d="M207 128L244 137L426 58L242 123" fill="#e2fff0"/>
+      <path d="M253 121Q249 112 257 109Q268 104 274 115Q276 124 268 126Q259 130 253 121ZM313 104Q308 93 318 91Q328 89 332 98Q335 107 326 109Q317 112 313 104Z" fill="#fffef6"/>
+      <path d="M316 162l31 16" stroke="white" stroke-width="3.5"/>
+    </g>
+    <g stroke="#184e40" stroke-width="2">
+      <use href="#shine" transform="translate(183 76)" fill="#ffda58"/>
+      <use href="#shine" transform="translate(386 30) scale(.75)" fill="#fff"/>
+      <use href="#shine" transform="translate(419 137) scale(.84)" fill="#ffda58"/>
+      <use href="#shine" transform="translate(69 95) scale(.68)" fill="#67dfb2"/>
+      <use href="#shine" transform="translate(204 193) scale(.68)" fill="#fff"/>
+    </g>
+    <path d="M154 133l24 8m-36-15 4 1m250 20 13-19m6-9 3-5m-128 68 21-9m126-85 11-1m-6-13 16-6m-23-10 8-8" stroke="#3ba68a" stroke-width="3"/>
+  </g>
+</svg>

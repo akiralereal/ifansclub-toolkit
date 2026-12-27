@@ -1,5 +1,7 @@
 # iFansClub Toolkit
 
+[**打开订阅中心 ↗**](https://akiralereal.github.io/ifansclub-toolkit/) · 在手机上选择软件，一键导入或复制订阅链接。
+
 ## 选择软件
 
 点击**软件名**查看全部功能和设置步骤。只需要通用去广告时，直接在下表选择导入方式。
