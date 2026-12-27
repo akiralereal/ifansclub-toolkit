@@ -158,7 +158,7 @@ https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadow
 
 | 规则集 · YAML | 匹配范围 | 更新日期 |
 | --- | --- | --- |
-| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/adblock.yaml) | 260 个精确域名 | 2026-10-21 |
+| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/adblock.yaml) | 260 个精确域名，含微博开屏 | 2026-10-21 |
 | [红果 · 保留部分 TCP](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/hongguo-loading-experimental.yaml) | 15 个精确域名，2 条仅匹配 UDP | 2026-11-15 |
 | [红果 · 纯域名版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/hongguo-experimental.yaml) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
 | [YouTube · 仅限 UDP](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/youtube-udp.yaml) | 2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告 | 2026-11-12 |
@@ -201,7 +201,7 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
 
 | 规则集 · JSON | 匹配范围 | 更新日期 |
 | --- | --- | --- |
-| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/adblock.json) | 260 个精确域名 | 2026-10-21 |
+| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/adblock.json) | 260 个精确域名，含微博开屏 | 2026-10-21 |
 | [红果 · 保留部分 TCP](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/hongguo-loading-experimental.json) | 15 个精确域名，2 条仅匹配 UDP | 2026-11-15 |
 | [红果 · 纯域名版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/hongguo-experimental.json) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
 | [YouTube · 仅限 UDP](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/youtube-udp.json) | 2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告 | 2026-11-12 |
@@ -252,7 +252,7 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
 
 | DNS 黑名单 · TXT | 匹配范围 | 更新日期 |
 | --- | --- | --- |
-| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/adblock.txt) | 260 个精确域名 | 2026-10-21 |
+| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/adblock.txt) | 260 个精确域名，含微博开屏 | 2026-10-21 |
 | [红果 · 精简版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/hongguo-loading-experimental.txt) | 15 个精确域名，建议先试此版 | 2026-11-15 |
 | [红果 · 扩展版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/hongguo-experimental.txt) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
 

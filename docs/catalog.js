@@ -288,7 +288,7 @@ const clients = new Map(Object.entries({
       {
         "id": "adblock",
         "title": "通用去广告",
-        "description": "260 个精确域名",
+        "description": "260 个精确域名，含微博开屏",
         "updated": "2026-10-21",
         "icon": "shield",
         "experimental": false,
@@ -352,7 +352,7 @@ const clients = new Map(Object.entries({
       {
         "id": "adblock",
         "title": "通用去广告",
-        "description": "260 个精确域名",
+        "description": "260 个精确域名，含微博开屏",
         "updated": "2026-10-21",
         "icon": "shield",
         "experimental": false,
@@ -416,7 +416,7 @@ const clients = new Map(Object.entries({
       {
         "id": "adblock",
         "title": "通用去广告",
-        "description": "260 个精确域名",
+        "description": "260 个精确域名，含微博开屏",
         "updated": "2026-10-21",
         "icon": "shield",
         "experimental": false,
