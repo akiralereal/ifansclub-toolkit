@@ -1,0 +1,19 @@
+# iFansClub - Hongguo (Beta) · Quantumult X · 分流
+# 2026-11-15 | 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块
+# 未转换仅限 UDP 的规则：ads3-normal-lf.zijieapi.com, ads5-normal-lf.zijieapi.com
+
+host, ads3-normal.zijieapi.com, reject
+host, ads5-normal.zijieapi.com, reject
+host, api-access.pangolin-sdk-toutiao-b.com, reject
+host, api-access.pangolin-sdk-toutiao.com, reject
+host, api-access.pangolin-sdk-toutiao1.com, reject
+host, api-access.pangolin-sdk-toutiao2.com, reject
+host, api-access.pangolin-sdk-toutiao3.com, reject
+host, api-access.pangolin-sdk-toutiao4.com, reject
+host, api-access.pangolin-sdk-toutiao5.com, reject
+host, gromore.pangolin-sdk-toutiao.com, reject
+host, lf3-ad-union-sdk.pglstatp-toutiao.com, reject
+host, lf6-ad-union-sdk.pglstatp-toutiao.com, reject
+host, p3-ad-sign.byteimg.com, reject
+host, p6-ad-sign.byteimg.com, reject
+host, p9-ad-sign.byteimg.com, reject

@@ -37,13 +37,14 @@ class TargetTests(unittest.TestCase):
         for profile in self.profiles.values():
             outputs = artifacts(profile, collect(profile))
             self.assertEqual(outputs[profile.output], render(profile))
-            self.assertEqual(len(outputs), 1 if profile.path.stem == "weibo" else 3)
+            existing = [p for p in outputs if p.suffix in {".module", ".sgmodule", ".plugin"}]
+            self.assertEqual(len(existing), 1 if profile.path.stem == "weibo" else 3)
             for path, content in outputs.items():
                 expected.add(path)
                 self.assertEqual(path.read_bytes(), content.encode())
                 if path != profile.output:
                     self.assertIn("(Beta)", content.splitlines()[0])
-        for folder in ("shadowrocket", "loon", "surge"):
+        for folder in ("shadowrocket", "loon", "surge", "quantumultx"):
             found = {p for p in (ROOT / "dist" / folder).iterdir()
                      if p.is_file() and not p.name.startswith(".")}
             self.assertEqual(found, {p for p in expected if p.parent.name == folder})
@@ -52,7 +53,7 @@ class TargetTests(unittest.TestCase):
         for profile in self.profiles.values():
             data = collect(profile)
             for path, content in artifacts(profile, data).items():
-                if path == profile.output:
+                if path.suffix not in {".plugin", ".sgmodule"}:
                     continue
                 with self.subTest(path=path):
                     parts = sections(content)

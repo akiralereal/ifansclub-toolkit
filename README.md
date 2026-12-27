@@ -1,6 +1,6 @@
 # iFansClub Toolkit
 
-[Shadowrocket 模块](#shadowrocket-模块) · [Surge 和 Loon 测试版](#surge-和-loon-beta)
+[Shadowrocket 模块](#shadowrocket-模块) · [Surge 和 Loon 测试版](#surge-和-loon-beta) · [Quantumult X 测试版](#quantumult-x-beta)
 
 ## Shadowrocket 模块
 
@@ -53,9 +53,24 @@ Beta 阶段，广告拦截与自动续播仍需持续验证；如出现持续转
 - 红果只启用一个版本。若启动时一直转圈、黑屏或无法续播，请停用并重开 App。
 - Loon 使用精确域名规则，未带入 `extended-matching`。遇到直接连接 IP 的请求时，拦截效果可能不同。
 
+## Quantumult X (Beta)
+
+长按或右键复制下表中的链接。将分流链接添加到「分流」的远程资源，将重写链接添加到「重写」的远程资源。同一行有两个链接时，请分别添加并启用。分流文件已指定 `reject` 策略，无需强制覆盖策略。
+
+| 功能 | 分流（filter_remote） | 重写（rewrite_remote） |
+| --- | --- | --- |
+| 通用去广告（含微博开屏） | [分流](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/adblock.list) | [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/adblock.conf) |
+| YouTube | — | [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/youtube.conf) |
+| Spotify | — | [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/spotify.conf) |
+| 红果短剧 | [分流](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/hongguo-loading-experimental.list) | [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/hongguo-loading-experimental.conf) |
+
+- 纯域名分流无需解密。HTTPS 重写需开启 MitM 并信任本机生成的证书。请勿将单个资源文件作为完整配置导入。
+- 当前使用精确域名匹配。YouTube 和红果各有两条仅限特定域名的 UDP 规则无法等价转换，已省略。使用 QUIC 时部分请求可能跳过重写。订阅不会关闭全局 UDP 或拦截整个视频域名。
+- 红果只启用一个版本。以上资源已做自动化测试，尚未完成 Quantumult X 实机验证。
+
 ## 规则与脚本
 
-三个客户端共用 `profiles/` 和 `src/` 下的规则。修改后运行 `python3 tools/build.py`，生成的订阅分别位于 `dist/shadowrocket/`、`dist/surge/` 和 `dist/loon/`。请勿直接编辑生成文件。
+四个客户端共用 `profiles/` 和 `src/` 下的规则。修改后运行 `python3 tools/build.py`，生成的订阅分别位于 `dist/shadowrocket/`、`dist/surge/`、`dist/loon/` 和 `dist/quantumultx/`。请勿直接编辑生成文件。
 
 所有运行脚本均镜像在本仓并固定到不可变提交，不直接加载其他仓库的脚本。第三方来源与许可证保存在 `third_party`。
 
@@ -67,13 +82,15 @@ Beta 阶段，广告拦截与自动续播仍需持续验证；如出现持续转
 python3 tools/build.py --check
 python3 tools/validate.py
 python3 -m unittest discover -s tests -v
-node --test tests/runtime.test.js
+node --test tests/*.test.js
 python3 tools/audit_scripts.py --local-only
 ```
 
 本地审计核对脚本哈希、固定提交中的脚本内容，以及源码和发布模块的引用。省略 `--local-only` 可进一步联网核对远端镜像和上游来源。
 
 更新运行脚本时，先运行 JavaScript 测试并提交脚本，再将 `third_party/scripts.json` 的提交和哈希、`src` 中的脚本引用更新到该提交；上游原始哈希保持不变，并记录本地修改。运行 `python3 tools/build.py --update-date 模块名` 重新生成受影响模块，完成上述校验后提交发布文件。
+
+Quantumult X 的通知兼容脚本由 `python3 tools/qx_runtime.py` 从共享脚本生成。修改相关脚本后先重新生成，运行 JavaScript 测试并提交生成文件，再把 `tools/quantumultx.py` 中的 `RUNTIME_COMMIT` 指向该提交，重新构建并校验。审计会比对共享源码生成结果、发布文件和固定提交中的文件。
 
 ## 旧订阅兼容
 

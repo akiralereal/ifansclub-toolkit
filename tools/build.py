@@ -45,7 +45,7 @@ def update_profile_dates(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build Shadowrocket, Surge and Loon subscriptions")
+    parser = argparse.ArgumentParser(description="Build Shadowrocket, Surge, Loon and Quantumult X subscriptions")
     parser.add_argument(
         "--check",
         action="store_true",

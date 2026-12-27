@@ -12,6 +12,8 @@ import urllib.request
 from pathlib import Path
 
 from modulelib import ModuleError, read_entries
+from quantumultx import REPOSITORY, RUNTIME_COMMIT
+from qx_runtime import WRAPPED, runtime
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,10 +90,17 @@ def validate_runtime_references(root: Path, payload: dict) -> int:
     paths = sorted((root / "src").rglob("*.list"))
     for suffix in (".module", ".sgmodule", ".plugin"):
         paths.extend(sorted((root / "dist").rglob("*" + suffix)))
+    for suffix in ("*.list", "*.conf"):
+        paths.extend(sorted((root / "dist/quantumultx").glob(suffix)))
     for path in paths:
         for line in read_entries(path):
             for match in reference.finditer(line):
                 dependency, commit, relative_path = match.groups()
+                if (path.parent == root / "dist/quantumultx"
+                        and dependency == REPOSITORY and commit == RUNTIME_COMMIT
+                        and relative_path in {f"dist/quantumultx/runtime/{name}" for name in WRAPPED}):
+                    checked += 1
+                    continue
                 record = payload.get(dependency)
                 if (
                     record is None
@@ -168,6 +177,25 @@ def audit_dependencies(root: Path, payload: dict, local_only: bool = False) -> t
     return runtime_checked, upstream_checked
 
 
+def audit_qx_runtime(local_only: bool) -> None:
+    validate_commit(REPOSITORY, RUNTIME_COMMIT)
+    folder = ROOT / "dist/quantumultx/runtime"
+    if {p.name for p in folder.glob("*.js")} != set(WRAPPED):
+        raise ValueError("unexpected Quantumult X runtime inventory")
+    for name in WRAPPED:
+        relative_path = f"dist/quantumultx/runtime/{name}"
+        expected = runtime(name)
+        verify_runtime_policy(relative_path, expected)
+        if (ROOT / relative_path).read_bytes() != expected:
+            raise ValueError(f"stale Quantumult X runtime: {name}")
+        if local_only:
+            pinned = read_pinned_runtime(ROOT, RUNTIME_COMMIT, relative_path)
+        else:
+            pinned = fetch(f"https://raw.githubusercontent.com/{REPOSITORY}/{RUNTIME_COMMIT}/{relative_path}")
+        if pinned != expected:
+            raise ValueError(f"incorrect pinned Quantumult X runtime: {name}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit mirrored runtime scripts")
     parser.add_argument(
@@ -178,6 +206,8 @@ def main() -> int:
     try:
         payload = json.loads(LOCKFILE.read_text(encoding="utf-8"))
         runtime_checked, upstream_checked = audit_dependencies(ROOT, payload, args.local_only)
+        audit_qx_runtime(args.local_only)
+        print(f"verified {len(WRAPPED)} Quantumult X adapters")
         print(f"verified {runtime_checked} mirrored runtime(s) and {upstream_checked} pinned upstream source(s)")
     except (OSError, ValueError, KeyError, ModuleError, urllib.error.URLError) as error:
         print(f"script audit failed: {error}", file=sys.stderr)

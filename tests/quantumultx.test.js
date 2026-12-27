@@ -73,3 +73,14 @@ test('QX YouTube uses bodyBytes and $prefs without Surge globals', () => {
   const { result } = run('scripts/youtube-response.js', url, { bodyBytes }, 'POST');
   assert.ok(Buffer.from(result.bodyBytes).includes(renderer));
 });
+
+test('QX returns a framed Baidu Map body as bytes', () => {
+  // Two empty protobuf sections still require a valid RepHead and length prefix.
+  const header = Buffer.from('1a081a06526573756c741a051a03416473', 'hex');
+  const bodyBytes = Buffer.concat([Buffer.from([0, 0, 0, header.length]), header]);
+  const url = 'https://newclient.map.baidu.com/client/phpui2/?qt=ads';
+  const { result } = run('scripts/baidu-map.js', url, { bodyBytes });
+  const output = Buffer.from(result.bodyBytes);
+  assert.equal(output.readUInt32BE(), output.length - 4);
+  assert.ok(output.includes('Result') && output.includes('Ads'));
+});
