@@ -18,8 +18,13 @@ def check(path: Path, root: Path) -> bool:
             source = response.headers.get("X-Toolkit-Source")
             if response.url != url or source not in {"pages", "jsdelivr"}:
                 raise ValueError("unexpected redirect or missing Toolkit origin header")
-            if response.read() != path.read_bytes():
-                raise ValueError("contents differ from this release")
+            expected = path.read_bytes()
+            actual = response.read()
+            if actual != expected:
+                start = next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b),
+                             min(len(actual), len(expected)))
+                raise ValueError(f"expected {len(expected)} bytes, got {len(actual)}. "
+                                 f"Difference at {start}: {actual[start:start + 100]!r}")
             print(f"ok {source} {relative}")
             return True
     except (URLError, OSError, ValueError) as exc:
