@@ -1,6 +1,7 @@
 """Compare public CDN downloads with an independently staged release."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 from urllib.error import URLError
@@ -20,6 +21,15 @@ def check(path: Path, root: Path) -> bool:
                 raise ValueError("unexpected redirect or missing Toolkit origin header")
             expected = path.read_bytes()
             actual = response.read()
+            if relative == "index.html":
+                print("Index Cache-Control:", response.headers.get("Cache-Control"))
+                # The zone may append its analytics tag immediately before </body>.
+                # Ignore only that tag. Compare the rest, including inline code, byte for byte.
+                actual, count = re.subn(
+                    rb'<script [^>]*src="https://static\.cloudflareinsights\.com/beacon\.min\.js/[a-zA-Z0-9]+"'
+                    rb'[^>]*></script>\n?(?=</body>)', b'', actual, count=1)
+                if count:
+                    print("Cloudflare Web Analytics tag present")
             if actual != expected:
                 start = next((i for i, (a, b) in enumerate(zip(actual, expected)) if a != b),
                              min(len(actual), len(expected)))
