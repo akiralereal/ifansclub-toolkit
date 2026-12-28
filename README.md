@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://toolkit.ifansclub.com/">
-    <img src="https://akiralereal.github.io/ifansclub-toolkit/cover.png" width="560" alt="iFansClub Toolkit 订阅中心 · 广告拦截、规则分流、请求重写、脚本增强和 DNS 过滤">
+    <img src="https://akiralereal.github.io/ifansclub-toolkit/cover.png?v=8" width="560" alt="iFansClub Toolkit 订阅中心，支持 Karing 等八款软件 · 广告拦截、规则分流、请求重写、脚本增强和 DNS 过滤">
   </a>
 </p>
 
@@ -25,6 +25,7 @@
 | [Mihomo（Clash Meta）](#mihomo-beta) | 手动添加 | [规则集 · YAML](https://toolkit.ifansclub.com/dist/mihomo/adblock.yaml) |
 | [sing-box](#sing-box-beta) | 手动添加 | [规则集 · JSON](https://toolkit.ifansclub.com/dist/singbox/adblock.json) |
 | [AdGuard Home](#adguard-home-beta) | 手动添加 | [DNS 黑名单 · TXT](https://toolkit.ifansclub.com/dist/adguardhome/adblock.txt) |
+| [Karing](#karing-beta) | 手动添加 | [规则集 · JSON](https://toolkit.ifansclub.com/dist/singbox/adblock.json) |
 
 <!-- /catalog:navigation -->
 
@@ -32,9 +33,9 @@
 
 **手动复制**时，在手机上长按链接，或在电脑上右键选择「复制链接地址」。如果已打开规则文本，复制地址栏中的网址即可。
 
-Mihomo 和 sing-box 提供独立规则集，需在现有配置中引用。AdGuard Home 的 DNS 黑名单需在自己的管理后台添加。
+Mihomo 和 sing-box 提供独立规则集，需在现有配置中引用。Karing 通过自定义分流组添加远程 JSON。AdGuard Home 的 DNS 黑名单需在自己的管理后台添加。
 
-除 Shadowrocket 外，其余六款软件的订阅均为 Beta。
+除 Shadowrocket 外，其余七款软件的订阅均为 Beta。
 
 > **小火箭老用户**可以继续使用 `shadowrocket-toolkit` 的原订阅地址，无需重复添加。微博开屏规则已并入通用去广告，旧版独立微博模块可以删除。
 
@@ -272,6 +273,32 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
 
 [↑ 返回软件列表](#选择软件)
 
+## Karing (Beta)
+
+[打开 Karing 订阅页](https://toolkit.ifansclub.com/#karing) · [iPhone 下载](https://apps.apple.com/us/app/karing/id6472431552) · [官方分流教程](https://karing.app/tutorial/custom-diversion)
+
+首次使用建议只添加「通用去广告」。Karing 与 sing-box 共用同一份 JSON 规则集，链接中的 `/singbox/` 是正常的。无需 HTTPS 解密。
+
+1. 复制下表中的规则集链接。在 Karing 打开「设置 → 分流 → 分流规则」，点右上角的编辑按钮。
+2. 进入「自定义分流组」，点 ＋ 新建一组，命名为「iFansClub 去广告」。
+3. 编辑该组，在 **Rule Set（远程规则集）** 中粘贴链接并保存。请避开内置规则集和节点订阅入口。
+4. 返回「分流规则」，为该组选择 **拦截**。可通过「分流规则探测」检查规则集是否下载成功。
+
+<!-- catalog:karing -->
+
+| 规则集 · JSON | 匹配范围 | 更新日期 |
+| --- | --- | --- |
+| [通用去广告](https://toolkit.ifansclub.com/dist/singbox/adblock.json) | 260 个精确域名，含微博开屏 | 2026-12-28 |
+| [红果 · 保留部分 TCP](https://toolkit.ifansclub.com/dist/singbox/hongguo-loading-experimental.json) | 15 个精确域名，2 条仅匹配 UDP | 2026-11-15 |
+| [红果 · 纯域名版](https://toolkit.ifansclub.com/dist/singbox/hongguo-experimental.json) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
+| [YouTube · 仅限 UDP](https://toolkit.ifansclub.com/dist/singbox/youtube-udp.json) | 2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告 | 2026-12-28 |
+
+<!-- /catalog:karing -->
+
+**红果两个版本只选一个。** 建议把可选规则放在独立分流组，方便分别停用。YouTube 规则只限制相关 UDP 流量，不提供脚本、重写或后台播放功能。
+
+[↑ 返回软件列表](#选择软件)
+
 ## 项目维护
 
 <details>
@@ -279,7 +306,7 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
 
 ### 规则与脚本
 
-七个平台共用 [profiles](profiles/) 和 [src](src/) 下的规则。修改后运行 `python3 tools/build.py`，各平台的订阅会生成在 [dist](dist/) 目录下。请勿直接编辑生成文件。
+八个平台共用 [profiles](profiles/) 和 [src](src/) 下的规则。修改后运行 `python3 tools/build.py`，各平台的订阅会生成在 [dist](dist/) 目录下。请勿直接编辑生成文件。
 
 所有运行脚本均镜像在本仓并固定到不可变提交。第三方来源与许可证保存在 [third_party](third_party/)。
 
@@ -328,7 +355,7 @@ Quantumult X 的通知兼容脚本由 `python3 tools/qx_runtime.py` 从共享脚
 - 新版发布到 [GitHub Pages](https://akiralereal.github.io/ifansclub-toolkit/) 后，Cloudflare 节点按需读取版本清单，清单缓存 20 秒。内容变化的文件会使用新的缓存，原订阅地址不变。
 - 规则和订阅中心允许客户端缓存 2 分钟。实际更新时间取决于软件的自动更新周期，急需新规则时可手动刷新。按版本固定的脚本可缓存一年，脚本升级会使用新地址。
 - 规则和脚本下载失败时自动尝试 jsDelivr。每次发布会刷新有变化的备用规则，并核对主站和备用源文件。备用源同步可能稍有延迟，校验结果见 [发布记录](https://github.com/akiralereal/ifansclub-toolkit/actions/workflows/validate.yml)。
-- 使用新域名时，规则路径保持为 `/dist/<平台>/<文件>`。脚本按提交版本固定在 `/pinned/<提交>/<路径>`。更新脚本时同时修改锁文件和版本引用。
+- 使用新域名时，规则路径保持为 `/dist/<平台>/<文件>`。Karing 直接复用 `dist/singbox/`，无需生成第二份文件。脚本按提交版本固定在 `/pinned/<提交>/<路径>`。更新脚本时同时修改锁文件和版本引用。
 - 已保存的 GitHub Raw、旧仓库和 GitHub Pages 链接继续保留。客户端更新模块后会使用新脚本地址，但旧订阅本身仍需从原地址下载。
 - 手动备用地址可将新订阅的 `https://toolkit.ifansclub.com/` 替换为 `https://cdn.jsdelivr.net/gh/akiralereal/ifansclub-toolkit@main/`，后面的 `dist/...` 保持不变。
 

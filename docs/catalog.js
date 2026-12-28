@@ -456,6 +456,70 @@ const clients = new Map(Object.entries({
         ]
       }
     ]
+  },
+  "karing": {
+    "name": "Karing",
+    "anchor": "karing-beta",
+    "note": "把链接粘贴到自定义分流组的「Rule Set」，保存后选择「拦截」。红果两个版本只选一个。",
+    "help": "在「设置 → 分流 → 分流规则」中点编辑，进入「自定义分流组」，点 ＋ 新建并命名。选择远程 Rule Set，粘贴下方复制的 JSON 链接。保存后返回分流规则，给该组选择「拦截」。可在「分流规则探测」中检查下载。链接与 sing-box 共用，不能作为节点订阅导入。",
+    "items": [
+      {
+        "id": "adblock",
+        "title": "通用去广告",
+        "description": "260 个精确域名，含微博开屏",
+        "updated": "2026-12-28",
+        "icon": "shield",
+        "experimental": false,
+        "files": [
+          {
+            "url": "https://toolkit.ifansclub.com/dist/singbox/adblock.json",
+            "label": "链接"
+          }
+        ]
+      },
+      {
+        "id": "hongguo-loading-experimental",
+        "title": "红果 · 保留部分 TCP",
+        "description": "15 个精确域名，2 条仅匹配 UDP",
+        "updated": "2026-11-15",
+        "icon": "hongguo",
+        "experimental": true,
+        "files": [
+          {
+            "url": "https://toolkit.ifansclub.com/dist/singbox/hongguo-loading-experimental.json",
+            "label": "链接"
+          }
+        ]
+      },
+      {
+        "id": "hongguo-experimental",
+        "title": "红果 · 纯域名版",
+        "description": "17 个精确域名，可能影响启动或续播",
+        "updated": "2026-11-15",
+        "icon": "hongguo",
+        "experimental": true,
+        "files": [
+          {
+            "url": "https://toolkit.ifansclub.com/dist/singbox/hongguo-experimental.json",
+            "label": "链接"
+          }
+        ]
+      },
+      {
+        "id": "youtube-udp",
+        "title": "YouTube · 仅限 UDP",
+        "description": "2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告",
+        "updated": "2026-12-28",
+        "icon": "youtube",
+        "experimental": false,
+        "files": [
+          {
+            "url": "https://toolkit.ifansclub.com/dist/singbox/youtube-udp.json",
+            "label": "链接"
+          }
+        ]
+      }
+    ]
   }
 }));
 for (const client of clients.values()) {

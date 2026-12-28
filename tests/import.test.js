@@ -53,7 +53,7 @@ test('the import page selects the address when clipboard access is unavailable',
 
 test('invalid, duplicate and extra parameters cannot trigger an import', () => {
   for (const query of ['', 'app=surge', 'app=constructor&module=adblock', 'app=surge&module=../x',
-    'app=surge&module=adblock&module=youtube', 'app=loon&module=adblock', 'app=shadowrocket&module=adblock&url=https://example.org']) {
+    'app=surge&module=adblock&module=youtube', 'app=karing&module=adblock', 'app=loon&module=adblock', 'app=shadowrocket&module=adblock&url=https://example.org']) {
     const { location, elements } = visit('?' + query);
     assert.equal(location.href, undefined);
     assert.equal(elements.open.href, undefined);
@@ -109,13 +109,13 @@ test('the header, browser tab and home screen use local brand assets', () => {
   assert.ok(html.includes('src="mark.svg'));
 });
 
-test('all seven clients match the README links and available files', () => {
+test('all eight clients match the README links and available files', () => {
   const { clients, subscription } = vm.runInNewContext(catalog + '\n({ clients, subscription })');
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
   const expected = new Set(readme.match(/https:\/\/toolkit\.ifansclub\.com\/dist\/[\w./-]+/g));
   const refs = new Map([...readme.matchAll(/^\[([\w-]+)\]: (\S+)$/gm)].map(m => [m[1], m[2]]));
   const published = new Set();
-  assert.equal(clients.size, 7);
+  assert.equal(clients.size, 8);
   for (const [app, client] of clients) {
     checkAppIcon(app);
     assert.ok(readme.includes('](#' + client.anchor + ')'));
@@ -127,7 +127,8 @@ test('all seven clients match the README links and available files', () => {
         const url = new URL(file.url);
         assert.equal(url.origin, 'https://toolkit.ifansclub.com');
         const path = url.pathname.slice(1);
-        assert.ok(path.startsWith('dist/' + app + '/' + id + '.'));
+        const target = app === 'karing' ? 'singbox' : app;
+        assert.ok(path.startsWith('dist/' + target + '/' + id + '.'));
         assert.ok(existsSync(join(root, path)));
         published.add(file.url);
       }
@@ -145,4 +146,21 @@ test('all seven clients match the README links and available files', () => {
   assert.deepEqual(published, expected);
   assert.equal(subscription('shadowrocket', 'weibo'), undefined);
   assert.equal(subscription('adguardhome', 'spotify'), undefined);
+});
+
+test('Karing offers the same four JSON rule sets and no proxy-profile imports', () => {
+  const { clients, subscription } = vm.runInNewContext(catalog + '\n({ clients, subscription })');
+  const karing = clients.get('karing');
+  assert.equal(karing.anchor, 'karing-beta');
+  assert.match(karing.help, /Rule Set/);
+  assert.match(karing.help, /拦截/);
+  assert.deepEqual(karing.items, clients.get('singbox').items);
+  for (const id of ['adblock', 'hongguo-loading-experimental', 'hongguo-experimental', 'youtube-udp']) {
+    const item = subscription('karing', id);
+    assert.equal(item.href, undefined);
+    assert.equal(item.files.length, 1);
+    assert.equal(item.files[0].url, 'https://toolkit.ifansclub.com/dist/singbox/' + id + '.json');
+  }
+  assert.equal(subscription('karing', 'spotify'), undefined);
+  assert.equal(subscription('karing', 'youtube'), undefined);
 });

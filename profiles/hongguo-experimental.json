@@ -13,7 +13,8 @@
     "only": [
       "mihomo",
       "singbox",
-      "adguardhome"
+      "adguardhome",
+      "karing"
     ],
     "routing_title": "红果 · 纯域名版",
     "dns_title": "红果 · 扩展版",

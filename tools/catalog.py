@@ -9,7 +9,9 @@ from urllib.parse import quote
 from modulelib import PUBLIC_BASE, ROOT, ModuleData, ModuleError, Profile
 from routing import parse_route
 
-ROUTING = {"mihomo", "singbox", "adguardhome"}
+# Karing accepts sing-box source rule sets directly. Keep one URL per artifact.
+SHARED_TARGETS = {"karing": "singbox"}
+ROUTING = {"mihomo", "singbox", "adguardhome", *SHARED_TARGETS}
 OPTIONS = {
     "title", "icon", "tag", "order", "only", "experimental",
     "routing_title", "routing_note", "routing_order", "dns_title", "dns_note",
@@ -94,7 +96,8 @@ def catalog(builds: list) -> dict:
         if not any((data.rules, data.rewrites, data.scripts, data.header_rewrites)):
             continue
         for app in opts.get("only", clients):
-            paths = [path for path in outputs if path.parent == ROOT / "dist" / app]
+            target = SHARED_TARGETS.get(app, app)
+            paths = [path for path in outputs if path.parent == ROOT / "dist" / target]
             if not paths:
                 continue
             paths.sort(key=lambda path: path.suffix == ".conf")

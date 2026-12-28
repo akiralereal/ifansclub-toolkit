@@ -9,6 +9,7 @@
 - [Mihomo · Meta Kernel](https://github.com/MetaCubeX/mihomo/blob/Meta/Meta.png)
 - [sing-box · SFI](https://github.com/SagerNet/sing-box-for-apple/blob/HEAD/SFI/Assets.xcassets/AppIcon.appiconset/1024.png)
 - [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome/blob/HEAD/client_v2/public/assets/favicon.svg)
+- [Karing · iPhone](https://apps.apple.com/us/app/karing/id6472431552)
 - [YouTube](https://apps.apple.com/us/app/youtube/id544007664)
 - [Spotify](https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580)
 - [红果短剧](https://apps.apple.com/cn/app/id6451407032)

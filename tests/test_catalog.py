@@ -56,6 +56,17 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(clients["singbox"]["items"][0]["description"], "1 个精确域名，1 条仅匹配 UDP")
         self.assertEqual(clients["adguardhome"]["items"][0]["description"], "1 个精确域名")
 
+    def test_karing_shares_the_sing_box_source_but_has_its_own_visibility(self):
+        clients = self.clients(self.data)
+        self.assertEqual(clients["karing"]["items"], clients["singbox"]["items"])
+        self.assertNotIn("scheme", clients["karing"])
+        only = self.clients(self.data, only=["karing"])
+        self.assertFalse(only["singbox"]["items"])
+        item, = only["karing"]["items"]
+        self.assertTrue(item["files"][0]["url"].endswith("/dist/singbox/example.json"))
+        self.assertNotIn("href", item)
+        self.assertFalse(self.clients(self.data, only=["singbox"])["karing"]["items"])
+
     def test_visibility_override_and_empty_profiles(self):
         clients = self.clients(self.data, only=["surge"], title="新规则", experimental=True)
         self.assertTrue(clients["surge"]["items"][0]["experimental"])
