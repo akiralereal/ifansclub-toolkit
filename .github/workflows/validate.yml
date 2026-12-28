@@ -95,6 +95,8 @@ jobs:
     if: needs.publish.outputs.revision != ''
     runs-on: ubuntu-24.04
     concurrency: pages
+    outputs:
+      deployed: ${{ steps.deployment.outcome == 'success' }}
     permissions:
       contents: read
       pages: write
@@ -124,6 +126,39 @@ jobs:
       - uses: actions/deploy-pages@v5
         if: steps.latest.outputs.deploy == 'true'
         id: deployment
+
+  verify-release:
+    needs: [publish, pages]
+    if: needs.pages.outputs.deployed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    concurrency:
+      group: toolkit-release-verification
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.publish.outputs.revision }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check for newer releases
+        id: latest
+        run: |
+          current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$current" == "$(git rev-parse HEAD)" ]]; then
+            echo "verify=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh changed jsDelivr subscriptions and verify all backups
+        if: steps.latest.outputs.verify == 'true'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 -u tools/refresh_mirror.py --before "$BEFORE"
+      - name: Verify public subscriptions, pinned scripts, site and cache headers
+        if: "!cancelled() && steps.latest.outputs.verify == 'true'"
+        run: python3 -u tools/check_cdn.py
 
   publish-legacy:
     needs: publish

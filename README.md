@@ -325,7 +325,9 @@ Quantumult X 的通知兼容脚本由 `python3 tools/qx_runtime.py` 从共享脚
 
 ### 订阅分发与旧地址
 
-- Cloudflare 缓存订阅文件 2 分钟，源站为 [GitHub Pages](https://akiralereal.github.io/ifansclub-toolkit/)。规则和脚本读取失败时自动尝试 jsDelivr，备用源的分支缓存可能晚于最新提交。
+- 新版发布到 [GitHub Pages](https://akiralereal.github.io/ifansclub-toolkit/) 后，Cloudflare 节点按需读取版本清单，清单缓存 20 秒。内容变化的文件会使用新的缓存，原订阅地址不变。
+- 规则和订阅中心允许客户端缓存 2 分钟。实际更新时间取决于软件的自动更新周期，急需新规则时可手动刷新。按版本固定的脚本可缓存一年，脚本升级会使用新地址。
+- 规则和脚本下载失败时自动尝试 jsDelivr。每次发布会刷新有变化的备用规则，并核对主站和备用源文件。备用源同步可能稍有延迟，校验结果见 [发布记录](https://github.com/akiralereal/ifansclub-toolkit/actions/workflows/validate.yml)。
 - 使用新域名时，规则路径保持为 `/dist/<平台>/<文件>`。脚本按提交版本固定在 `/pinned/<提交>/<路径>`。更新脚本时同时修改锁文件和版本引用。
 - 已保存的 GitHub Raw、旧仓库和 GitHub Pages 链接继续保留。客户端更新模块后会使用新脚本地址，但旧订阅本身仍需从原地址下载。
 - 手动备用地址可将新订阅的 `https://toolkit.ifansclub.com/` 替换为 `https://cdn.jsdelivr.net/gh/akiralereal/ifansclub-toolkit@main/`，后面的 `dist/...` 保持不变。
