@@ -6,12 +6,9 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from modulelib import ROOT, ModuleData, ModuleError, Profile
-from quantumultx import REPOSITORY
+from modulelib import PUBLIC_BASE, ROOT, ModuleData, ModuleError, Profile
 from routing import parse_route
 
-RAW = f"https://raw.githubusercontent.com/{REPOSITORY}/main/"
-PAGES = "https://akiralereal.github.io/ifansclub-toolkit/"
 ROUTING = {"mihomo", "singbox", "adguardhome"}
 OPTIONS = {
     "title", "icon", "tag", "order", "only", "experimental",
@@ -70,7 +67,7 @@ def describe(profile: Profile, data: ModuleData, app: str) -> tuple[str, str, in
 def shortcuts(app: str, client: dict, stem: str, files: list[dict], tag: str) -> tuple[str, str]:
     url = quote(files[0]["url"], safe="")
     if app in {"shadowrocket", "surge"}:
-        return client["scheme"] + url, f"{PAGES}?app={app}&module={stem}"
+        return client["scheme"] + url, f"{PUBLIC_BASE}?app={app}&module={stem}"
     if app == "loon":
         link = "https://www.nsloon.com/openloon/import?plugin=" + url
     elif app == "quantumultx":
@@ -103,7 +100,7 @@ def catalog(builds: list) -> dict:
             paths.sort(key=lambda path: path.suffix == ".conf")
             client = clients[app]
             stem = paths[0].stem
-            files = [{"url": RAW + path.relative_to(ROOT).as_posix(),
+            files = [{"url": PUBLIC_BASE + path.relative_to(ROOT).as_posix(),
                       "label": LABELS[path.suffix] if app == "quantumultx" else "链接"}
                      for path in paths]
             title, description, order = describe(profile, data, app)

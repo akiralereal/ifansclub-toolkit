@@ -6,14 +6,13 @@ from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 from urllib.error import URLError
 
+from modulelib import PUBLIC_BASE
 from stage_pages import stage
-
-BASE = "https://toolkit.ifansclub.com/"
 
 
 def check(path: Path, root: Path) -> bool:
     relative = path.relative_to(root).as_posix()
-    url = BASE + ("" if relative == "index.html" else relative)
+    url = PUBLIC_BASE + ("" if relative == "index.html" else relative)
     try:
         with urlopen(Request(url, headers={"User-Agent": "iFansClub-CDN-check"}), timeout=20) as response:
             source = response.headers.get("X-Toolkit-Source")

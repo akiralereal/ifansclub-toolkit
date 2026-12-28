@@ -1,5 +1,5 @@
 # iFansClub - ADBlock (Beta) · Quantumult X · 分流
-# 2026-10-21 | 通用广告拦截，含高德地图、直播吧、微博开屏
+# 2026-12-28 | 通用广告拦截，含高德地图、直播吧、微博开屏
 
 host, bootpreload.uve.weibo.com, reject
 host, sdkaction.biz.weibo.com, reject

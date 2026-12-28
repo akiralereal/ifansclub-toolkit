@@ -8,6 +8,7 @@ from typing import Iterable
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_BASE = "https://toolkit.ifansclub.com/"
 SOURCE_ROOT = ROOT / "src"
 PROFILE_ROOT = ROOT / "profiles"
 

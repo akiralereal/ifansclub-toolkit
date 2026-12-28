@@ -27,7 +27,7 @@ test('the import page opens and copies the same published module', async () => {
     for (const id of ['adblock', 'youtube', 'spotify', 'hongguo-loading-experimental']) {
       const path = 'dist/' + app + '/' + id + '.' + extension;
       assert.ok(existsSync(join(root, path)));
-      const url = 'https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/' + path;
+      const url = 'https://toolkit.ifansclub.com/' + path;
       let copied;
       const { location, elements } = visit('?app=' + app + '&module=' + id, {
         writeText(value) { copied = value; }
@@ -71,7 +71,7 @@ test('each README shortcut adds exactly the subscriptions listed alongside it', 
     const key = match[1];
     const link = new URL(refs.get(key));
     seen.add(key);
-    const manual = [...line.matchAll(/\]\((https:\/\/raw\.githubusercontent\.com\/[^)]+)\)/g)].map(m => m[1]);
+    const manual = [...line.matchAll(/\]\((https:\/\/toolkit\.ifansclub\.com\/dist\/[^)]+)\)/g)].map(m => m[1]);
     if (key.startsWith('loon-')) {
       assert.equal(link.origin + link.pathname, 'https://www.nsloon.com/openloon/import');
       assert.deepEqual([link.searchParams.get('plugin')], manual);
@@ -87,7 +87,7 @@ test('each README shortcut adds exactly the subscriptions listed alongside it', 
       }
       assert.deepEqual(entries, expected);
     } else {
-      assert.equal(link.origin + link.pathname, 'https://akiralereal.github.io/ifansclub-toolkit/');
+      assert.equal(link.origin + link.pathname, 'https://toolkit.ifansclub.com/');
       assert.deepEqual([visit(link.search).elements.url.value], manual);
     }
   }
@@ -112,7 +112,7 @@ test('the header, browser tab and home screen use local brand assets', () => {
 test('all seven clients match the README links and available files', () => {
   const { clients, subscription } = vm.runInNewContext(catalog + '\n({ clients, subscription })');
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
-  const expected = new Set(readme.match(/https:\/\/raw\.githubusercontent\.com\/akiralereal\/ifansclub-toolkit\/main\/dist\/[\w./-]+/g));
+  const expected = new Set(readme.match(/https:\/\/toolkit\.ifansclub\.com\/dist\/[\w./-]+/g));
   const refs = new Map([...readme.matchAll(/^\[([\w-]+)\]: (\S+)$/gm)].map(m => [m[1], m[2]]));
   const published = new Set();
   assert.equal(clients.size, 7);
@@ -124,7 +124,9 @@ test('all seven clients match the README links and available files', () => {
       if (item.icon === 'shield') assert.ok(html.includes('id="shield"'));
       else checkAppIcon(item.icon);
       for (const file of item.files) {
-        const path = new URL(file.url).pathname.split('/main/')[1];
+        const url = new URL(file.url);
+        assert.equal(url.origin, 'https://toolkit.ifansclub.com');
+        const path = url.pathname.slice(1);
         assert.ok(path.startsWith('dist/' + app + '/' + id + '.'));
         assert.ok(existsSync(join(root, path)));
         published.add(file.url);

@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from modulelib import ModuleData, ModuleError, all_profiles, collect, parse_script
+from modulelib import PUBLIC_BASE, ModuleData, ModuleError, all_profiles, collect, parse_script
 from routing import parse_route
 from targets import artifacts
 from hostscope import host_pattern_is_covered, https_host_patterns
@@ -18,8 +18,8 @@ BLOCK_ACTIONS = {
     "reject-dict",
     "reject-img",
 }
-PINNED_RAW_SCRIPT = re.compile(
-    r"^https://raw\.githubusercontent\.com/[^/]+/[^/]+/[0-9a-f]{40}/.+$"
+PINNED_SCRIPT = re.compile(
+    re.escape(PUBLIC_BASE + "pinned/") + r"[0-9a-f]{40}/(?:scripts|dist/quantumultx/runtime)/[\w.-]+\.js"
 )
 HOSTNAME = re.compile(
     r"^(?:(?:\*|\*[a-z0-9-]+)\.)?(?:[a-z0-9-]+\.)+[a-z0-9-]+$"
@@ -62,7 +62,7 @@ def validate_rewrite(line: str) -> None:
         script_path = parts[3]
         if script_path.endswith(",append"):
             raise ModuleError(f"inline response Script URL must not use an append suffix: {line}")
-        if not PINNED_RAW_SCRIPT.fullmatch(script_path):
+        if not PINNED_SCRIPT.fullmatch(script_path):
             raise ModuleError(f"inline response Script is not pinned to a Git commit: {line}")
     elif len(parts) == 3:
         if parts[2] not in {"302", "307"} or not parts[1].startswith(("http://", "https://", "$")):
@@ -103,7 +103,7 @@ def validate_script(line: str) -> None:
         re.compile(fields["pattern"])
     except re.error as error:
         raise ModuleError(f"invalid Script regex in {name!r}: {error}") from error
-    if not PINNED_RAW_SCRIPT.fullmatch(fields["script-path"]):
+    if not PINNED_SCRIPT.fullmatch(fields["script-path"]):
         raise ModuleError(f"Script {name!r} is not pinned to a Git commit")
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from modulelib import ROOT, ModuleData, ModuleError, Profile, parse_script
+from modulelib import PUBLIC_BASE, ROOT, ModuleData, ModuleError, Profile, parse_script
 from qx_runtime import WRAPPED
 from routing import parse_route
 
@@ -23,7 +23,7 @@ def _script(line: str) -> str:
     if "argument" in fields and fields["argument"].strip('"') != DEFAULT_ARGUMENTS.get(filename):
         raise ModuleError(f"unsupported Quantumult X argument for {filename}")
     if filename in WRAPPED:
-        url = (f"https://raw.githubusercontent.com/{REPOSITORY}/{RUNTIME_COMMIT}/"
+        url = (f"{PUBLIC_BASE}pinned/{RUNTIME_COMMIT}/"
                f"dist/quantumultx/runtime/{filename}")
     direction = fields["type"].removeprefix("http-")
     mode = "body" if fields.get("requires-body", "0").lower() in {"true", "1"} else "header"

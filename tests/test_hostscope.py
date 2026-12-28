@@ -59,7 +59,7 @@ class HostScopeTests(unittest.TestCase):
     def test_scripts_with_escaped_literal_hosts_require_mitm(self):
         script = (
             r"sample=type=http-response,pattern=^https:\/\/api\.example\.com\/ad,"
-            "requires-body=1,script-path=https://raw.githubusercontent.com/owner/repo/"
+            "requires-body=1,script-path=https://toolkit.ifansclub.com/pinned/"
             + "a" * 40 + "/scripts/test.js"
         )
         data = ModuleData((), (), (script,), ())

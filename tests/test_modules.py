@@ -124,14 +124,13 @@ class ModuleTests(unittest.TestCase):
 
         def assert_locked(script_path: str) -> None:
             match = re.fullmatch(
-                r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/([0-9a-f]{40})/(.+)",
+                r"https://toolkit\.ifansclub\.com/pinned/([0-9a-f]{40})/(.+)",
                 script_path,
             )
             self.assertIsNotNone(match, script_path)
-            dependency, commit, relative_path = match.groups()
-            self.assertEqual(dependency, repository)
-            self.assertEqual(lock[dependency]["commit"], commit)
-            self.assertIn(relative_path, lock[dependency]["files"])
+            commit, relative_path = match.groups()
+            self.assertEqual(lock[repository]["commit"], commit)
+            self.assertIn(relative_path, lock[repository]["files"])
 
         for script_list in sorted((ROOT / "src").glob("**/script.list")):
             for line in read_entries(script_list):

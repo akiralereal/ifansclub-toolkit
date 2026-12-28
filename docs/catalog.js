@@ -10,46 +10,46 @@ const clients = new Map(Object.entries({
         "id": "adblock",
         "title": "通用去广告",
         "description": "通用广告拦截，含高德地图、直播吧、微博开屏",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "shield",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/adblock.module",
+            "url": "https://toolkit.ifansclub.com/dist/shadowrocket/adblock.module",
             "label": "链接"
           }
         ],
-        "href": "shadowrocket://install?module=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fshadowrocket%2Fadblock.module"
+        "href": "shadowrocket://install?module=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fshadowrocket%2Fadblock.module"
       },
       {
         "id": "youtube",
         "title": "YouTube",
         "description": "去广告、画中画与后台播放",
-        "updated": "2026-11-12",
+        "updated": "2026-12-28",
         "icon": "youtube",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/youtube.module",
+            "url": "https://toolkit.ifansclub.com/dist/shadowrocket/youtube.module",
             "label": "链接"
           }
         ],
-        "href": "shadowrocket://install?module=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fshadowrocket%2Fyoutube.module"
+        "href": "shadowrocket://install?module=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fshadowrocket%2Fyoutube.module"
       },
       {
         "id": "spotify",
         "title": "Spotify",
         "description": "去播放广告与播放限制（部分功能）",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "spotify",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/spotify.module",
+            "url": "https://toolkit.ifansclub.com/dist/shadowrocket/spotify.module",
             "label": "链接"
           }
         ],
-        "href": "shadowrocket://install?module=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fshadowrocket%2Fspotify.module"
+        "href": "shadowrocket://install?module=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fshadowrocket%2Fspotify.module"
       },
       {
         "id": "hongguo-loading-experimental",
@@ -60,11 +60,11 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/hongguo-loading-experimental.module",
+            "url": "https://toolkit.ifansclub.com/dist/shadowrocket/hongguo-loading-experimental.module",
             "label": "链接"
           }
         ],
-        "href": "shadowrocket://install?module=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fshadowrocket%2Fhongguo-loading-experimental.module"
+        "href": "shadowrocket://install?module=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fshadowrocket%2Fhongguo-loading-experimental.module"
       }
     ]
   },
@@ -78,46 +78,46 @@ const clients = new Map(Object.entries({
         "id": "adblock",
         "title": "通用去广告",
         "description": "通用广告拦截，含高德地图、直播吧、微博开屏",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "shield",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/adblock.sgmodule",
+            "url": "https://toolkit.ifansclub.com/dist/surge/adblock.sgmodule",
             "label": "链接"
           }
         ],
-        "href": "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fsurge%2Fadblock.sgmodule"
+        "href": "surge:///install-module?url=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fsurge%2Fadblock.sgmodule"
       },
       {
         "id": "youtube",
         "title": "YouTube",
         "description": "去广告、画中画与后台播放",
-        "updated": "2026-11-12",
+        "updated": "2026-12-28",
         "icon": "youtube",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/youtube.sgmodule",
+            "url": "https://toolkit.ifansclub.com/dist/surge/youtube.sgmodule",
             "label": "链接"
           }
         ],
-        "href": "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fsurge%2Fyoutube.sgmodule"
+        "href": "surge:///install-module?url=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fsurge%2Fyoutube.sgmodule"
       },
       {
         "id": "spotify",
         "title": "Spotify",
         "description": "去播放广告与播放限制（部分功能）",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "spotify",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/spotify.sgmodule",
+            "url": "https://toolkit.ifansclub.com/dist/surge/spotify.sgmodule",
             "label": "链接"
           }
         ],
-        "href": "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fsurge%2Fspotify.sgmodule"
+        "href": "surge:///install-module?url=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fsurge%2Fspotify.sgmodule"
       },
       {
         "id": "hongguo-loading-experimental",
@@ -128,11 +128,11 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/hongguo-loading-experimental.sgmodule",
+            "url": "https://toolkit.ifansclub.com/dist/surge/hongguo-loading-experimental.sgmodule",
             "label": "链接"
           }
         ],
-        "href": "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fsurge%2Fhongguo-loading-experimental.sgmodule"
+        "href": "surge:///install-module?url=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fsurge%2Fhongguo-loading-experimental.sgmodule"
       }
     ]
   },
@@ -145,46 +145,46 @@ const clients = new Map(Object.entries({
         "id": "adblock",
         "title": "通用去广告",
         "description": "通用广告拦截，含高德地图、直播吧、微博开屏",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "shield",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/adblock.plugin",
+            "url": "https://toolkit.ifansclub.com/dist/loon/adblock.plugin",
             "label": "链接"
           }
         ],
-        "href": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Floon%2Fadblock.plugin"
+        "href": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Floon%2Fadblock.plugin"
       },
       {
         "id": "youtube",
         "title": "YouTube",
         "description": "去广告、画中画与后台播放",
-        "updated": "2026-11-12",
+        "updated": "2026-12-28",
         "icon": "youtube",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/youtube.plugin",
+            "url": "https://toolkit.ifansclub.com/dist/loon/youtube.plugin",
             "label": "链接"
           }
         ],
-        "href": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Floon%2Fyoutube.plugin"
+        "href": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Floon%2Fyoutube.plugin"
       },
       {
         "id": "spotify",
         "title": "Spotify",
         "description": "去播放广告与播放限制（部分功能）",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "spotify",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/spotify.plugin",
+            "url": "https://toolkit.ifansclub.com/dist/loon/spotify.plugin",
             "label": "链接"
           }
         ],
-        "href": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Floon%2Fspotify.plugin"
+        "href": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Floon%2Fspotify.plugin"
       },
       {
         "id": "hongguo-loading-experimental",
@@ -195,11 +195,11 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/hongguo-loading-experimental.plugin",
+            "url": "https://toolkit.ifansclub.com/dist/loon/hongguo-loading-experimental.plugin",
             "label": "链接"
           }
         ],
-        "href": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Floon%2Fhongguo-loading-experimental.plugin"
+        "href": "https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Floon%2Fhongguo-loading-experimental.plugin"
       }
     ]
   },
@@ -213,50 +213,50 @@ const clients = new Map(Object.entries({
         "id": "adblock",
         "title": "通用去广告",
         "description": "通用广告拦截，含高德地图、直播吧、微博开屏",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "shield",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/adblock.list",
+            "url": "https://toolkit.ifansclub.com/dist/quantumultx/adblock.list",
             "label": "分流"
           },
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/adblock.conf",
+            "url": "https://toolkit.ifansclub.com/dist/quantumultx/adblock.conf",
             "label": "重写"
           }
         ],
-        "href": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22filter_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fadblock.list%2C%20tag%3DiFansClub%20AdBlock%20Filter%2C%20enabled%3Dtrue%22%5D%2C%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fadblock.conf%2C%20tag%3DiFansClub%20AdBlock%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D"
+        "href": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22filter_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fadblock.list%2C%20tag%3DiFansClub%20AdBlock%20Filter%2C%20enabled%3Dtrue%22%5D%2C%22rewrite_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fadblock.conf%2C%20tag%3DiFansClub%20AdBlock%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D"
       },
       {
         "id": "youtube",
         "title": "YouTube",
         "description": "去广告、画中画与后台播放",
-        "updated": "2026-11-12",
+        "updated": "2026-12-28",
         "icon": "youtube",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/youtube.conf",
+            "url": "https://toolkit.ifansclub.com/dist/quantumultx/youtube.conf",
             "label": "重写"
           }
         ],
-        "href": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fyoutube.conf%2C%20tag%3DiFansClub%20YouTube%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D"
+        "href": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fyoutube.conf%2C%20tag%3DiFansClub%20YouTube%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D"
       },
       {
         "id": "spotify",
         "title": "Spotify",
         "description": "去播放广告与播放限制（部分功能）",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "spotify",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/spotify.conf",
+            "url": "https://toolkit.ifansclub.com/dist/quantumultx/spotify.conf",
             "label": "重写"
           }
         ],
-        "href": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fspotify.conf%2C%20tag%3DiFansClub%20Spotify%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D"
+        "href": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fspotify.conf%2C%20tag%3DiFansClub%20Spotify%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D"
       },
       {
         "id": "hongguo-loading-experimental",
@@ -267,15 +267,15 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/hongguo-loading-experimental.list",
+            "url": "https://toolkit.ifansclub.com/dist/quantumultx/hongguo-loading-experimental.list",
             "label": "分流"
           },
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/hongguo-loading-experimental.conf",
+            "url": "https://toolkit.ifansclub.com/dist/quantumultx/hongguo-loading-experimental.conf",
             "label": "重写"
           }
         ],
-        "href": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22filter_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fhongguo-loading-experimental.list%2C%20tag%3DiFansClub%20Hongguo%20Filter%2C%20enabled%3Dtrue%22%5D%2C%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fhongguo-loading-experimental.conf%2C%20tag%3DiFansClub%20Hongguo%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D"
+        "href": "https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22filter_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fhongguo-loading-experimental.list%2C%20tag%3DiFansClub%20Hongguo%20Filter%2C%20enabled%3Dtrue%22%5D%2C%22rewrite_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fhongguo-loading-experimental.conf%2C%20tag%3DiFansClub%20Hongguo%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D"
       }
     ]
   },
@@ -289,12 +289,12 @@ const clients = new Map(Object.entries({
         "id": "adblock",
         "title": "通用去广告",
         "description": "260 个精确域名，含微博开屏",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "shield",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/adblock.yaml",
+            "url": "https://toolkit.ifansclub.com/dist/mihomo/adblock.yaml",
             "label": "链接"
           }
         ]
@@ -308,7 +308,7 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/hongguo-loading-experimental.yaml",
+            "url": "https://toolkit.ifansclub.com/dist/mihomo/hongguo-loading-experimental.yaml",
             "label": "链接"
           }
         ]
@@ -322,7 +322,7 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/hongguo-experimental.yaml",
+            "url": "https://toolkit.ifansclub.com/dist/mihomo/hongguo-experimental.yaml",
             "label": "链接"
           }
         ]
@@ -331,12 +331,12 @@ const clients = new Map(Object.entries({
         "id": "youtube-udp",
         "title": "YouTube · 仅限 UDP",
         "description": "2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告",
-        "updated": "2026-11-12",
+        "updated": "2026-12-28",
         "icon": "youtube",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/youtube-udp.yaml",
+            "url": "https://toolkit.ifansclub.com/dist/mihomo/youtube-udp.yaml",
             "label": "链接"
           }
         ]
@@ -353,12 +353,12 @@ const clients = new Map(Object.entries({
         "id": "adblock",
         "title": "通用去广告",
         "description": "260 个精确域名，含微博开屏",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "shield",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/adblock.json",
+            "url": "https://toolkit.ifansclub.com/dist/singbox/adblock.json",
             "label": "链接"
           }
         ]
@@ -372,7 +372,7 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/hongguo-loading-experimental.json",
+            "url": "https://toolkit.ifansclub.com/dist/singbox/hongguo-loading-experimental.json",
             "label": "链接"
           }
         ]
@@ -386,7 +386,7 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/hongguo-experimental.json",
+            "url": "https://toolkit.ifansclub.com/dist/singbox/hongguo-experimental.json",
             "label": "链接"
           }
         ]
@@ -395,12 +395,12 @@ const clients = new Map(Object.entries({
         "id": "youtube-udp",
         "title": "YouTube · 仅限 UDP",
         "description": "2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告",
-        "updated": "2026-11-12",
+        "updated": "2026-12-28",
         "icon": "youtube",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/youtube-udp.json",
+            "url": "https://toolkit.ifansclub.com/dist/singbox/youtube-udp.json",
             "label": "链接"
           }
         ]
@@ -417,12 +417,12 @@ const clients = new Map(Object.entries({
         "id": "adblock",
         "title": "通用去广告",
         "description": "260 个精确域名，含微博开屏",
-        "updated": "2026-10-21",
+        "updated": "2026-12-28",
         "icon": "shield",
         "experimental": false,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/adblock.txt",
+            "url": "https://toolkit.ifansclub.com/dist/adguardhome/adblock.txt",
             "label": "链接"
           }
         ]
@@ -436,7 +436,7 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/hongguo-loading-experimental.txt",
+            "url": "https://toolkit.ifansclub.com/dist/adguardhome/hongguo-loading-experimental.txt",
             "label": "链接"
           }
         ]
@@ -450,7 +450,7 @@ const clients = new Map(Object.entries({
         "experimental": true,
         "files": [
           {
-            "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/hongguo-experimental.txt",
+            "url": "https://toolkit.ifansclub.com/dist/adguardhome/hongguo-experimental.txt",
             "label": "链接"
           }
         ]

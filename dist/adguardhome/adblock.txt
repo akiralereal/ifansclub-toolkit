@@ -1,5 +1,5 @@
 ! Title: iFansClub Toolkit · adblock (Beta)
-! Version: 2026-10-21
+! Version: 2026-12-28
 ! AdGuard Home · 精确域名
 
 bootpreload.uve.weibo.com

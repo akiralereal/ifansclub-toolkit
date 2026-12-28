@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from modulelib import ModuleError, read_entries
+from modulelib import PUBLIC_BASE, ModuleError, read_entries
 from quantumultx import REPOSITORY, RUNTIME_COMMIT
 from qx_runtime import WRAPPED, runtime
 
@@ -83,7 +83,7 @@ def read_pinned_runtime(root: Path, commit: str, relative_path: str) -> bytes:
 
 def validate_runtime_references(root: Path, payload: dict) -> int:
     reference = re.compile(
-        r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/"
+        r"(?:https://raw\.githubusercontent\.com/([^/]+/[^/]+)/|" + re.escape(PUBLIC_BASE + "pinned/") + r")"
         r"([^/]+)/([^\s,]+)"
     )
     checked = 0
@@ -96,6 +96,7 @@ def validate_runtime_references(root: Path, payload: dict) -> int:
         for line in read_entries(path):
             for match in reference.finditer(line):
                 dependency, commit, relative_path = match.groups()
+                dependency = dependency or REPOSITORY
                 if (path.parent == root / "dist/quantumultx"
                         and dependency == REPOSITORY and commit == RUNTIME_COMMIT
                         and relative_path in {f"dist/quantumultx/runtime/{name}" for name in WRAPPED}):

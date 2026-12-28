@@ -112,13 +112,16 @@ class AuditTests(unittest.TestCase):
         folder.mkdir(parents=True)
         path = folder / "adblock.conf"
         url = f"https://raw.githubusercontent.com/{REPOSITORY}/{RUNTIME_COMMIT}/dist/quantumultx/runtime/qidian.js"
-        for bad in (url.replace(RUNTIME_COMMIT, "main"), url.replace("qidian.js", "unknown.js"),
+        cdn = f"https://toolkit.ifansclub.com/pinned/{RUNTIME_COMMIT}/dist/quantumultx/runtime/qidian.js"
+        for bad in (cdn.replace(RUNTIME_COMMIT, "0" * 40), cdn.replace("qidian.js", "unknown.js"),
+                    url.replace(RUNTIME_COMMIT, "main"), url.replace("qidian.js", "unknown.js"),
                     url.replace(REPOSITORY, "other/project")):
             path.write_text(f"^https://example.org/ url script-response-body {bad}\n")
             with self.assertRaisesRegex(ValueError, "does not match lockfile"):
                 validate_runtime_references(self.root, self.payload)
-        path.write_text(f"^https://example.org/ url script-response-body {url}\n")
-        self.assertEqual(validate_runtime_references(self.root, self.payload), 2)
+        for valid in (url, cdn):
+            path.write_text(f"^https://example.org/ url script-response-body {valid}\n")
+            self.assertEqual(validate_runtime_references(self.root, self.payload), 2)
 
     def test_paths_cannot_escape_repository(self):
         for relative_path in ("../private.js", "/tmp/private.js"):

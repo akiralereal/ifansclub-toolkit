@@ -137,7 +137,7 @@ class RoutingTests(unittest.TestCase):
             for path in resources(profile, collect(profile)):
                 if "only" in profile.catalog and path.parent.name not in profile.catalog["only"]:
                     continue
-                self.assertIn(f"/main/{path.relative_to(ROOT)})", readme)
+                self.assertIn(f"https://toolkit.ifansclub.com/{path.relative_to(ROOT)})", readme)
         box = json.loads(readme.split("```json\n")[1].split("```")[0])
         config = box["route"]
         self.assertEqual(config["rule_set"][0]["format"], "source")

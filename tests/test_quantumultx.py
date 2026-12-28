@@ -33,7 +33,7 @@ class QuantumultXTests(unittest.TestCase):
             if "only" in profile.catalog and "quantumultx" not in profile.catalog["only"]:
                 continue
             for path in resources(profile, collect(profile)):
-                self.assertIn(f"/main/dist/quantumultx/{path.name})", readme)
+                self.assertIn(f"https://toolkit.ifansclub.com/dist/quantumultx/{path.name})", readme)
 
     def test_exact_filters_and_no_broader_udp_reject(self):
         for stem, profile in self.profiles.items():

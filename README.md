@@ -1,12 +1,14 @@
 # iFansClub Toolkit
 
-[**打开订阅中心 ↗**](https://akiralereal.github.io/ifansclub-toolkit/) · 在手机上选择软件，一键导入或复制订阅链接。
+[**打开订阅中心 ↗**](https://toolkit.ifansclub.com/) · [备用入口](https://akiralereal.github.io/ifansclub-toolkit/) · 在手机上选择软件，一键导入或复制订阅链接。
 
 <p align="center">
-  <a href="https://akiralereal.github.io/ifansclub-toolkit/">
+  <a href="https://toolkit.ifansclub.com/">
     <img src="https://akiralereal.github.io/ifansclub-toolkit/cover.png" width="560" alt="iFansClub Toolkit 订阅中心 · 广告拦截、规则分流、请求重写、脚本增强和 DNS 过滤">
   </a>
 </p>
+
+新订阅通过 `toolkit.ifansclub.com` 分发。**已有订阅可继续使用，无需重复导入。** 如原地址经常返回 503，请在客户端把原订阅的 URL 替换为下表对应的新链接。
 
 ## 选择软件
 
@@ -16,13 +18,13 @@
 
 | 软件与使用说明 | 通用去广告 | 手动复制链接 |
 | --- | --- | --- |
-| [Shadowrocket（小火箭）](#shadowrocket-模块) | [一键导入][shadowrocket-adblock] | [模块 · .module](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/adblock.module) |
-| [Surge](#surge-模块-beta) | [一键导入][surge-adblock] | [模块 · .sgmodule](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/adblock.sgmodule) |
-| [Loon](#loon-插件-beta) | [一键导入][loon-adblock] | [插件 · .plugin](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/adblock.plugin) |
-| [Quantumult X](#quantumult-x-beta) | [一键导入][quantumultx-adblock] | [分流](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/adblock.list) ＋ [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/adblock.conf)（分别添加） |
-| [Mihomo（Clash Meta）](#mihomo-beta) | 手动添加 | [规则集 · YAML](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/adblock.yaml) |
-| [sing-box](#sing-box-beta) | 手动添加 | [规则集 · JSON](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/adblock.json) |
-| [AdGuard Home](#adguard-home-beta) | 手动添加 | [DNS 黑名单 · TXT](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/adblock.txt) |
+| [Shadowrocket（小火箭）](#shadowrocket-模块) | [一键导入][shadowrocket-adblock] | [模块 · .module](https://toolkit.ifansclub.com/dist/shadowrocket/adblock.module) |
+| [Surge](#surge-模块-beta) | [一键导入][surge-adblock] | [模块 · .sgmodule](https://toolkit.ifansclub.com/dist/surge/adblock.sgmodule) |
+| [Loon](#loon-插件-beta) | [一键导入][loon-adblock] | [插件 · .plugin](https://toolkit.ifansclub.com/dist/loon/adblock.plugin) |
+| [Quantumult X](#quantumult-x-beta) | [一键导入][quantumultx-adblock] | [分流](https://toolkit.ifansclub.com/dist/quantumultx/adblock.list) ＋ [重写](https://toolkit.ifansclub.com/dist/quantumultx/adblock.conf)（分别添加） |
+| [Mihomo（Clash Meta）](#mihomo-beta) | 手动添加 | [规则集 · YAML](https://toolkit.ifansclub.com/dist/mihomo/adblock.yaml) |
+| [sing-box](#sing-box-beta) | 手动添加 | [规则集 · JSON](https://toolkit.ifansclub.com/dist/singbox/adblock.json) |
+| [AdGuard Home](#adguard-home-beta) | 手动添加 | [DNS 黑名单 · TXT](https://toolkit.ifansclub.com/dist/adguardhome/adblock.txt) |
 
 <!-- /catalog:navigation -->
 
@@ -44,10 +46,10 @@ Mihomo 和 sing-box 提供独立规则集，需在现有配置中引用。AdGuar
 
 | 功能 | 一键导入 | 手动复制链接 |
 | --- | --- | --- |
-| **通用去广告** · 通用广告拦截，含高德地图、直播吧、微博开屏<br>2026-10-21 | [导入][shadowrocket-adblock] | [模块链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/adblock.module) |
-| **YouTube** · 去广告、画中画与后台播放<br>2026-11-12 | [导入][shadowrocket-youtube] | [模块链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/youtube.module) |
-| **Spotify** · 去播放广告与播放限制（部分功能）<br>2026-10-21 | [导入][shadowrocket-spotify] | [模块链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/spotify.module) |
-| **红果短剧** · 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块<br>2026-11-15 | [导入][shadowrocket-hongguo-loading-experimental] | [模块链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/hongguo-loading-experimental.module) |
+| **通用去广告** · 通用广告拦截，含高德地图、直播吧、微博开屏<br>2026-12-28 | [导入][shadowrocket-adblock] | [模块链接](https://toolkit.ifansclub.com/dist/shadowrocket/adblock.module) |
+| **YouTube** · 去广告、画中画与后台播放<br>2026-12-28 | [导入][shadowrocket-youtube] | [模块链接](https://toolkit.ifansclub.com/dist/shadowrocket/youtube.module) |
+| **Spotify** · 去播放广告与播放限制（部分功能）<br>2026-12-28 | [导入][shadowrocket-spotify] | [模块链接](https://toolkit.ifansclub.com/dist/shadowrocket/spotify.module) |
+| **红果短剧** · 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块<br>2026-11-15 | [导入][shadowrocket-hongguo-loading-experimental] | [模块链接](https://toolkit.ifansclub.com/dist/shadowrocket/hongguo-loading-experimental.module) |
 
 <details>
 <summary>展开原始地址，使用代码框右上角的复制按钮</summary>
@@ -55,25 +57,25 @@ Mihomo 和 sing-box 提供独立规则集，需在现有配置中引用。AdGuar
 **通用去广告**
 
 ```text
-https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/adblock.module
+https://toolkit.ifansclub.com/dist/shadowrocket/adblock.module
 ```
 
 **YouTube**
 
 ```text
-https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/youtube.module
+https://toolkit.ifansclub.com/dist/shadowrocket/youtube.module
 ```
 
 **Spotify**
 
 ```text
-https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/spotify.module
+https://toolkit.ifansclub.com/dist/shadowrocket/spotify.module
 ```
 
 **红果短剧**
 
 ```text
-https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadowrocket/hongguo-loading-experimental.module
+https://toolkit.ifansclub.com/dist/shadowrocket/hongguo-loading-experimental.module
 ```
 
 </details>
@@ -97,10 +99,10 @@ https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadow
 
 | 功能 | 一键导入 | 手动复制链接 |
 | --- | --- | --- |
-| **通用去广告** · 通用广告拦截，含高德地图、直播吧、微博开屏<br>2026-10-21 | [导入][surge-adblock] | [模块链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/adblock.sgmodule) |
-| **YouTube** · 去广告、画中画与后台播放<br>2026-11-12 | [导入][surge-youtube] | [模块链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/youtube.sgmodule) |
-| **Spotify** · 去播放广告与播放限制（部分功能）<br>2026-10-21 | [导入][surge-spotify] | [模块链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/spotify.sgmodule) |
-| **红果短剧** · 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块<br>2026-11-15 | [导入][surge-hongguo-loading-experimental] | [模块链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/surge/hongguo-loading-experimental.sgmodule) |
+| **通用去广告** · 通用广告拦截，含高德地图、直播吧、微博开屏<br>2026-12-28 | [导入][surge-adblock] | [模块链接](https://toolkit.ifansclub.com/dist/surge/adblock.sgmodule) |
+| **YouTube** · 去广告、画中画与后台播放<br>2026-12-28 | [导入][surge-youtube] | [模块链接](https://toolkit.ifansclub.com/dist/surge/youtube.sgmodule) |
+| **Spotify** · 去播放广告与播放限制（部分功能）<br>2026-12-28 | [导入][surge-spotify] | [模块链接](https://toolkit.ifansclub.com/dist/surge/spotify.sgmodule) |
+| **红果短剧** · 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块<br>2026-11-15 | [导入][surge-hongguo-loading-experimental] | [模块链接](https://toolkit.ifansclub.com/dist/surge/hongguo-loading-experimental.sgmodule) |
 
 <!-- /catalog:surge -->
 
@@ -116,10 +118,10 @@ https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadow
 
 | 功能 | 一键导入 | 手动复制链接 |
 | --- | --- | --- |
-| **通用去广告** · 通用广告拦截，含高德地图、直播吧、微博开屏<br>2026-10-21 | [导入][loon-adblock] | [插件链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/adblock.plugin) |
-| **YouTube** · 去广告、画中画与后台播放<br>2026-11-12 | [导入][loon-youtube] | [插件链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/youtube.plugin) |
-| **Spotify** · 去播放广告与播放限制（部分功能）<br>2026-10-21 | [导入][loon-spotify] | [插件链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/spotify.plugin) |
-| **红果短剧** · 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块<br>2026-11-15 | [导入][loon-hongguo-loading-experimental] | [插件链接](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/loon/hongguo-loading-experimental.plugin) |
+| **通用去广告** · 通用广告拦截，含高德地图、直播吧、微博开屏<br>2026-12-28 | [导入][loon-adblock] | [插件链接](https://toolkit.ifansclub.com/dist/loon/adblock.plugin) |
+| **YouTube** · 去广告、画中画与后台播放<br>2026-12-28 | [导入][loon-youtube] | [插件链接](https://toolkit.ifansclub.com/dist/loon/youtube.plugin) |
+| **Spotify** · 去播放广告与播放限制（部分功能）<br>2026-12-28 | [导入][loon-spotify] | [插件链接](https://toolkit.ifansclub.com/dist/loon/spotify.plugin) |
+| **红果短剧** · 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块<br>2026-11-15 | [导入][loon-hongguo-loading-experimental] | [插件链接](https://toolkit.ifansclub.com/dist/loon/hongguo-loading-experimental.plugin) |
 
 <!-- /catalog:loon -->
 
@@ -136,10 +138,10 @@ https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadow
 
 | 功能 | 一键导入 | 手动复制链接 |
 | --- | --- | --- |
-| **通用去广告** · 通用广告拦截，含高德地图、直播吧、微博开屏<br>2026-10-21 | [导入][quantumultx-adblock] | [分流](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/adblock.list) ＋ [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/adblock.conf) |
-| **YouTube** · 去广告、画中画与后台播放<br>2026-11-12 | [导入][quantumultx-youtube] | [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/youtube.conf) |
-| **Spotify** · 去播放广告与播放限制（部分功能）<br>2026-10-21 | [导入][quantumultx-spotify] | [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/spotify.conf) |
-| **红果短剧** · 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块<br>2026-11-15 | [导入][quantumultx-hongguo-loading-experimental] | [分流](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/hongguo-loading-experimental.list) ＋ [重写](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/quantumultx/hongguo-loading-experimental.conf) |
+| **通用去广告** · 通用广告拦截，含高德地图、直播吧、微博开屏<br>2026-12-28 | [导入][quantumultx-adblock] | [分流](https://toolkit.ifansclub.com/dist/quantumultx/adblock.list) ＋ [重写](https://toolkit.ifansclub.com/dist/quantumultx/adblock.conf) |
+| **YouTube** · 去广告、画中画与后台播放<br>2026-12-28 | [导入][quantumultx-youtube] | [重写](https://toolkit.ifansclub.com/dist/quantumultx/youtube.conf) |
+| **Spotify** · 去播放广告与播放限制（部分功能）<br>2026-12-28 | [导入][quantumultx-spotify] | [重写](https://toolkit.ifansclub.com/dist/quantumultx/spotify.conf) |
+| **红果短剧** · 红果短剧去广告（Beta），需开启 HTTPS 解密并信任证书；只启用一份红果去广告模块<br>2026-11-15 | [导入][quantumultx-hongguo-loading-experimental] | [分流](https://toolkit.ifansclub.com/dist/quantumultx/hongguo-loading-experimental.list) ＋ [重写](https://toolkit.ifansclub.com/dist/quantumultx/hongguo-loading-experimental.conf) |
 
 <!-- /catalog:quantumultx -->
 
@@ -164,10 +166,10 @@ https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/shadow
 
 | 规则集 · YAML | 匹配范围 | 更新日期 |
 | --- | --- | --- |
-| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/adblock.yaml) | 260 个精确域名，含微博开屏 | 2026-10-21 |
-| [红果 · 保留部分 TCP](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/hongguo-loading-experimental.yaml) | 15 个精确域名，2 条仅匹配 UDP | 2026-11-15 |
-| [红果 · 纯域名版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/hongguo-experimental.yaml) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
-| [YouTube · 仅限 UDP](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/youtube-udp.yaml) | 2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告 | 2026-11-12 |
+| [通用去广告](https://toolkit.ifansclub.com/dist/mihomo/adblock.yaml) | 260 个精确域名，含微博开屏 | 2026-12-28 |
+| [红果 · 保留部分 TCP](https://toolkit.ifansclub.com/dist/mihomo/hongguo-loading-experimental.yaml) | 15 个精确域名，2 条仅匹配 UDP | 2026-11-15 |
+| [红果 · 纯域名版](https://toolkit.ifansclub.com/dist/mihomo/hongguo-experimental.yaml) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
+| [YouTube · 仅限 UDP](https://toolkit.ifansclub.com/dist/mihomo/youtube-udp.yaml) | 2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告 | 2026-12-28 |
 
 <!-- /catalog:mihomo -->
 
@@ -184,7 +186,7 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/mihomo/adblock.yaml
+    url: https://toolkit.ifansclub.com/dist/mihomo/adblock.yaml
     path: ./ruleset/ifans-adblock-beta.yaml
     interval: 86400
 rules:
@@ -207,10 +209,10 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
 
 | 规则集 · JSON | 匹配范围 | 更新日期 |
 | --- | --- | --- |
-| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/adblock.json) | 260 个精确域名，含微博开屏 | 2026-10-21 |
-| [红果 · 保留部分 TCP](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/hongguo-loading-experimental.json) | 15 个精确域名，2 条仅匹配 UDP | 2026-11-15 |
-| [红果 · 纯域名版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/hongguo-experimental.json) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
-| [YouTube · 仅限 UDP](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/youtube-udp.json) | 2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告 | 2026-11-12 |
+| [通用去广告](https://toolkit.ifansclub.com/dist/singbox/adblock.json) | 260 个精确域名，含微博开屏 | 2026-12-28 |
+| [红果 · 保留部分 TCP](https://toolkit.ifansclub.com/dist/singbox/hongguo-loading-experimental.json) | 15 个精确域名，2 条仅匹配 UDP | 2026-11-15 |
+| [红果 · 纯域名版](https://toolkit.ifansclub.com/dist/singbox/hongguo-experimental.json) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
+| [YouTube · 仅限 UDP](https://toolkit.ifansclub.com/dist/singbox/youtube-udp.json) | 2 条仅匹配 UDP，尝试让 QUIC 回落到 TCP，不能单独去除视频广告 | 2026-12-28 |
 
 <!-- /catalog:singbox -->
 
@@ -230,7 +232,7 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
         "type": "remote",
         "tag": "ifans-adblock-beta",
         "format": "source",
-        "url": "https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/singbox/adblock.json",
+        "url": "https://toolkit.ifansclub.com/dist/singbox/adblock.json",
         "http_client": "ifans-fetch",
         "update_interval": "24h"
       }
@@ -258,9 +260,9 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
 
 | DNS 黑名单 · TXT | 匹配范围 | 更新日期 |
 | --- | --- | --- |
-| [通用去广告](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/adblock.txt) | 260 个精确域名，含微博开屏 | 2026-10-21 |
-| [红果 · 精简版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/hongguo-loading-experimental.txt) | 15 个精确域名，建议先试此版 | 2026-11-15 |
-| [红果 · 扩展版](https://raw.githubusercontent.com/akiralereal/ifansclub-toolkit/main/dist/adguardhome/hongguo-experimental.txt) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
+| [通用去广告](https://toolkit.ifansclub.com/dist/adguardhome/adblock.txt) | 260 个精确域名，含微博开屏 | 2026-12-28 |
+| [红果 · 精简版](https://toolkit.ifansclub.com/dist/adguardhome/hongguo-loading-experimental.txt) | 15 个精确域名，建议先试此版 | 2026-11-15 |
+| [红果 · 扩展版](https://toolkit.ifansclub.com/dist/adguardhome/hongguo-experimental.txt) | 17 个精确域名，可能影响启动或续播 | 2026-11-15 |
 
 <!-- /catalog:adguardhome -->
 
@@ -321,7 +323,12 @@ python3 tools/audit_scripts.py --local-only
 
 Quantumult X 的通知兼容脚本由 `python3 tools/qx_runtime.py` 从共享脚本生成。修改相关脚本后先重新生成，运行 JavaScript 测试并提交生成文件，再把 `tools/quantumultx.py` 中的 `RUNTIME_COMMIT` 指向该提交，重新构建并校验。审计会比对共享源码生成结果、发布文件和固定提交中的文件。
 
-### 旧订阅兼容
+### 订阅分发与旧地址
+
+- Cloudflare 缓存订阅文件 2 分钟，源站为 [GitHub Pages](https://akiralereal.github.io/ifansclub-toolkit/)。规则和脚本读取失败时自动尝试 jsDelivr，备用源的分支缓存可能晚于最新提交。
+- 使用新域名时，规则路径保持为 `/dist/<平台>/<文件>`。脚本按提交版本固定在 `/pinned/<提交>/<路径>`。更新脚本时同时修改锁文件和版本引用。
+- 已保存的 GitHub Raw、旧仓库和 GitHub Pages 链接继续保留。客户端更新模块后会使用新脚本地址，但旧订阅本身仍需从原地址下载。
+- 手动备用地址可将新订阅的 `https://toolkit.ifansclub.com/` 替换为 `https://cdn.jsdelivr.net/gh/akiralereal/ifansclub-toolkit@main/`，后面的 `dist/...` 保持不变。
 
 主分支通过校验后，GitHub Actions 将 `dist/shadowrocket/*.module` 同步到 [旧仓库](https://github.com/akiralereal/shadowrocket-toolkit) 的 `main/dist/`，同时更新红果测试分支。已发布的文件名应保持不变。停用模块时保留原文件并说明停用情况。
 
@@ -329,21 +336,21 @@ Quantumult X 的通知兼容脚本由 `python3 tools/qx_runtime.py` 从共享脚
 
 <!-- catalog:links -->
 
-[shadowrocket-adblock]: https://akiralereal.github.io/ifansclub-toolkit/?app=shadowrocket&module=adblock
-[shadowrocket-youtube]: https://akiralereal.github.io/ifansclub-toolkit/?app=shadowrocket&module=youtube
-[shadowrocket-spotify]: https://akiralereal.github.io/ifansclub-toolkit/?app=shadowrocket&module=spotify
-[shadowrocket-hongguo-loading-experimental]: https://akiralereal.github.io/ifansclub-toolkit/?app=shadowrocket&module=hongguo-loading-experimental
-[surge-adblock]: https://akiralereal.github.io/ifansclub-toolkit/?app=surge&module=adblock
-[surge-youtube]: https://akiralereal.github.io/ifansclub-toolkit/?app=surge&module=youtube
-[surge-spotify]: https://akiralereal.github.io/ifansclub-toolkit/?app=surge&module=spotify
-[surge-hongguo-loading-experimental]: https://akiralereal.github.io/ifansclub-toolkit/?app=surge&module=hongguo-loading-experimental
-[loon-adblock]: https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Floon%2Fadblock.plugin
-[loon-youtube]: https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Floon%2Fyoutube.plugin
-[loon-spotify]: https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Floon%2Fspotify.plugin
-[loon-hongguo-loading-experimental]: https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Floon%2Fhongguo-loading-experimental.plugin
-[quantumultx-adblock]: https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22filter_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fadblock.list%2C%20tag%3DiFansClub%20AdBlock%20Filter%2C%20enabled%3Dtrue%22%5D%2C%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fadblock.conf%2C%20tag%3DiFansClub%20AdBlock%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D
-[quantumultx-youtube]: https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fyoutube.conf%2C%20tag%3DiFansClub%20YouTube%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D
-[quantumultx-spotify]: https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fspotify.conf%2C%20tag%3DiFansClub%20Spotify%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D
-[quantumultx-hongguo-loading-experimental]: https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22filter_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fhongguo-loading-experimental.list%2C%20tag%3DiFansClub%20Hongguo%20Filter%2C%20enabled%3Dtrue%22%5D%2C%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2Fakiralereal%2Fifansclub-toolkit%2Fmain%2Fdist%2Fquantumultx%2Fhongguo-loading-experimental.conf%2C%20tag%3DiFansClub%20Hongguo%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D
+[shadowrocket-adblock]: https://toolkit.ifansclub.com/?app=shadowrocket&module=adblock
+[shadowrocket-youtube]: https://toolkit.ifansclub.com/?app=shadowrocket&module=youtube
+[shadowrocket-spotify]: https://toolkit.ifansclub.com/?app=shadowrocket&module=spotify
+[shadowrocket-hongguo-loading-experimental]: https://toolkit.ifansclub.com/?app=shadowrocket&module=hongguo-loading-experimental
+[surge-adblock]: https://toolkit.ifansclub.com/?app=surge&module=adblock
+[surge-youtube]: https://toolkit.ifansclub.com/?app=surge&module=youtube
+[surge-spotify]: https://toolkit.ifansclub.com/?app=surge&module=spotify
+[surge-hongguo-loading-experimental]: https://toolkit.ifansclub.com/?app=surge&module=hongguo-loading-experimental
+[loon-adblock]: https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Floon%2Fadblock.plugin
+[loon-youtube]: https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Floon%2Fyoutube.plugin
+[loon-spotify]: https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Floon%2Fspotify.plugin
+[loon-hongguo-loading-experimental]: https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Floon%2Fhongguo-loading-experimental.plugin
+[quantumultx-adblock]: https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22filter_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fadblock.list%2C%20tag%3DiFansClub%20AdBlock%20Filter%2C%20enabled%3Dtrue%22%5D%2C%22rewrite_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fadblock.conf%2C%20tag%3DiFansClub%20AdBlock%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D
+[quantumultx-youtube]: https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fyoutube.conf%2C%20tag%3DiFansClub%20YouTube%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D
+[quantumultx-spotify]: https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fspotify.conf%2C%20tag%3DiFansClub%20Spotify%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D
+[quantumultx-hongguo-loading-experimental]: https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22filter_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fhongguo-loading-experimental.list%2C%20tag%3DiFansClub%20Hongguo%20Filter%2C%20enabled%3Dtrue%22%5D%2C%22rewrite_remote%22%3A%5B%22https%3A%2F%2Ftoolkit.ifansclub.com%2Fdist%2Fquantumultx%2Fhongguo-loading-experimental.conf%2C%20tag%3DiFansClub%20Hongguo%20Rewrite%2C%20enabled%3Dtrue%22%5D%7D
 
 <!-- /catalog:links -->
