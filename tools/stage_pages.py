@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -12,6 +13,22 @@ from build import generate
 from modulelib import ROOT, all_profiles
 from quantumultx import REPOSITORY, RUNTIME_COMMIT
 from qx_runtime import WRAPPED, runtime
+
+
+MANIFEST = "release.json"
+
+
+def public_files(root: Path) -> list[Path]:
+    return sorted(p for p in root.rglob("*") if p.is_file()
+                  and p.name not in {".nojekyll", MANIFEST} and p.suffix != ".md"
+                  and not p.is_relative_to(root / "dist/quantumultx/runtime"))
+
+
+def versions(root: Path) -> dict[str, str]:
+    # Keys are normalized Worker paths. Pinned scripts already carry a version.
+    return {"/" if p == root / "index.html" else "/" + p.relative_to(root).as_posix():
+            hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in public_files(root) if not p.is_relative_to(root / "pinned")}
 
 
 def stage(output: Path) -> None:
@@ -37,6 +54,8 @@ def stage(output: Path) -> None:
         if (ROOT / relative).read_bytes() != runtime(name):
             raise ValueError(f"stale Quantumult X runtime: {name}")
         publish_script(output, RUNTIME_COMMIT, relative)
+
+    (output / MANIFEST).write_text(json.dumps(versions(output), sort_keys=True) + "\n", encoding="utf-8")
 
 
 def publish_script(output: Path, commit: str, relative: str) -> None:

@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError
 
 from modulelib import PUBLIC_BASE
-from stage_pages import stage
+from stage_pages import public_files, stage
 
 
 def check(path: Path, root: Path) -> bool:
@@ -45,9 +45,7 @@ if __name__ == "__main__":
     with TemporaryDirectory() as folder:
         root = Path(folder) / "site"
         stage(root)
-        paths = [p for p in root.rglob("*") if p.is_file()
-                 and p.name != ".nojekyll" and p.suffix != ".md"
-                 and not p.is_relative_to(root / "dist/quantumultx/runtime")]
+        paths = public_files(root)
         with ThreadPoolExecutor(max_workers=5) as pool:
             passed = sum(pool.map(lambda p: check(p, root), sorted(paths)))
         print(f"Verified {passed}/{len(paths)} public files")
