@@ -114,10 +114,13 @@ jobs:
           if [[ "$current" == "$(git rev-parse HEAD)" ]]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Stage site, subscriptions and pinned scripts
+        if: steps.latest.outputs.deploy == 'true'
+        run: python3 tools/stage_pages.py "$RUNNER_TEMP/toolkit-pages"
       - uses: actions/upload-pages-artifact@v5
         if: steps.latest.outputs.deploy == 'true'
         with:
-          path: docs
+          path: ${{ runner.temp }}/toolkit-pages
       - uses: actions/deploy-pages@v5
         if: steps.latest.outputs.deploy == 'true'
         id: deployment
