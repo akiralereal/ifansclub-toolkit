@@ -1,6 +1,6 @@
 # iFansClub Toolkit
 
-[**打开订阅中心 ↗**](https://toolkit.ifansclub.com/) · [备用入口](https://akiralereal.github.io/ifansclub-toolkit/) · 在手机上选择软件，一键导入或复制订阅链接。
+[**打开订阅中心 ↗**](https://toolkit.ifansclub.com/) · [备用入口](https://akiralereal.github.io/ifansclub-toolkit/) · [常见问题](#常见问题) · 在手机上选择软件，一键导入或复制订阅链接。
 
 <p align="center">
   <a href="https://toolkit.ifansclub.com/">
@@ -299,6 +299,45 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
 
 [↑ 返回软件列表](#选择软件)
 
+## 常见问题
+
+<!-- catalog:faq -->
+
+<details>
+  <summary>更新后模块失效了怎么办？</summary>
+  <ol>
+    <li>升级系统或更新订阅后，先手动刷新订阅，确认下载成功，并检查当前配置是否启用了对应模块。</li>
+    <li>暂时停用处理同一 App 的其他同类模块。需要 HTTPS 重写时，检查客户端的重写、脚本和 HTTPS 解密（MitM）设置，再按下方说明核对证书。</li>
+    <li>重新应用配置，彻底退出受影响的 App，再打开测试。如果恢复正常，逐个启用之前停用的模块，排查冲突。</li>
+  </ol>
+</details>
+
+<details>
+  <summary>如何检查 HTTPS 证书？</summary>
+  <p>在 iPhone 或 iPad 上，依次打开<strong>设置 → 通用 → 关于本机 → 证书信任设置</strong>，确认当前客户端在本机生成的根证书已开启完全信任。手动安装证书后，可能还需要单独开启信任。<a href="https://support.apple.com/zh-cn/102390">查看 Apple 说明</a></p>
+  <p>如果重新生成过证书，请先核对已安装的是否为当前这一张。若缺失或不匹配，请从当前客户端安装对应证书，再检查信任状态。只信任自己在本机生成且能确认来源的证书。</p>
+</details>
+
+<details>
+  <summary>分流和 DNS 过滤需要证书吗？</summary>
+  <p>不需要。纯域名分流和 DNS 过滤无需 HTTPS 解密。Mihomo、sing-box 和 Karing 的 YouTube 规则只限制部分 UDP 流量，单独使用无法去除视频广告。</p>
+</details>
+
+<details>
+  <summary>圈 X 导入报错怎么办？</summary>
+  <p>在订阅中心选择「Quantumult X」（圈 X），把 .list 添加到分流，把 .conf 添加到重写。YouTube 和 Spotify 只需分别添加重写资源。请勿将单个资源当作完整配置导入，也不要导入小火箭的 .module 文件。</p>
+</details>
+
+<details>
+  <summary>仍有广告或报错，如何反馈？</summary>
+  <p>请在 <a href="https://github.com/akiralereal/ifansclub-toolkit/issues">GitHub Issues</a> 提供系统版本、代理客户端名称和版本、模块名称、目标 App 版本及复现步骤。请说明广告出现的位置，例如开屏、首页推荐或视频中途。</p>
+  <p>如有报错，只贴相关片段并遮住账号、令牌和私人订阅地址。请勿上传证书、私钥或完整日志。</p>
+</details>
+
+<!-- /catalog:faq -->
+
+[↑ 返回软件列表](#选择软件)
+
 ## 项目维护
 
 <details>
@@ -326,7 +365,7 @@ YouTube 仅限制 `googlevideo.com` 及其子域名和 `youtubei.googleapis.com`
 
 推送到 `main` 后，GitHub Actions 会为有内容变化的模块更新日期，生成各平台订阅、README 订阅表和网页目录，通过校验后自动提交差异并部署。拉取请求只做构建和校验。自动提交后，本地继续修改前先运行 `git pull --ff-only`。
 
-本地预览可运行 `python3 tools/build.py --update-changed`，再打开 `docs/index.html`。普通构建 `python3 tools/build.py` 保留现有日期。请勿手改 `docs/catalog.js` 和 README 的 `catalog` 标记区。标记区以外的使用说明可以直接编辑。
+本地预览可运行 `python3 tools/build.py --update-changed`，再打开 `docs/index.html`。普通构建 `python3 tools/build.py` 保留现有日期。请勿手改 `docs/catalog.js` 和 README 的 `catalog` 标记区。常见问题在 `docs/index.html` 的 `faq:start` 与 `faq:end` 之间维护，构建时自动同步到 README。标记区以外的使用说明可以直接编辑。
 
 ### 本地校验
 

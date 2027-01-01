@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from textwrap import dedent
 from urllib.parse import quote
 
 from modulelib import PUBLIC_BASE, ROOT, ModuleData, ModuleError, Profile
@@ -180,7 +181,14 @@ def section(app: str, items: list) -> str:
 
 
 def render_readme(text: str, clients: dict) -> str:
-    blocks = {"navigation": navigation(clients)}
+    page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    start, end = "<!-- faq:start -->", "<!-- faq:end -->"
+    if page.count(start) != 1 or page.count(end) != 1 or page.index(start) >= page.index(end):
+        raise ModuleError("docs/index.html: invalid FAQ markers")
+    faq = dedent(page.split(start)[1].split(end)[0]).strip()
+    if not faq:
+        raise ModuleError("docs/index.html: empty FAQ")
+    blocks = {"navigation": navigation(clients), "faq": faq}
     refs = []
     for app, client in clients.items():
         blocks[app] = section(app, client["items"])

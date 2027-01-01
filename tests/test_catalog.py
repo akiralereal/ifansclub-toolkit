@@ -77,6 +77,15 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ModuleError):
             self.clients(self.data, only=["typo"])
 
+    def test_faq_is_synced_from_the_subscription_center(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        before, _, tail = readme.partition("<!-- catalog:faq -->")
+        faq, _, after = tail.partition("<!-- /catalog:faq -->")
+        self.assertIn("证书信任设置", faq)
+        stale = before + "<!-- catalog:faq -->过期内容<!-- /catalog:faq -->" + after
+        self.assertEqual(render_readme(stale, catalog([])), render_readme(readme, catalog([])))
+        self.assertIn(faq.strip(), render_readme(stale, catalog([])))
+
     def test_markers_protect_handwritten_content(self):
         builds = []
         for profile in self.profiles:

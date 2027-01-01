@@ -128,6 +128,10 @@ function showCatalog() {
     button.onclick = () => { location.hash = app; };
     get('clients').append(button);
   }
+  get('faq-jump').onclick = () => {
+    get('faq').scrollIntoView();
+    get('faq').focus({ preventScroll: true });
+  };
   get('help').onclick = () => {
     get('guide').hidden = !get('guide').hidden;
     get('help').setAttribute('aria-expanded', String(!get('guide').hidden));

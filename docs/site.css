@@ -64,7 +64,7 @@ header { height: 82px; gap: 14px }
 [data-theme=dark] .hero p { color: #c3e7d9 }
 [data-theme=dark] .hero::before { opacity: .65 }
 h2 { font-size: 22px; display: flex; gap: 9px; align-items: center }
-#choose, .heading { margin: 30px 0 15px; min-height: 30px }
+#choose, #faq, .heading { margin: 30px 0 15px; min-height: 30px }
 #clients { display: flex; gap: 12px }
 .client, .card, .panel {
   background: var(--card); border: 1px solid var(--border);
@@ -85,11 +85,29 @@ h2 { font-size: 22px; display: flex; gap: 9px; align-items: center }
 .app { width: 44px; height: 44px; border-radius: 24% }
 .app.mihomo { padding: 3px }
 .app.adguardhome { padding: 4px }
-#help, #guide a, .back, noscript a { color: var(--accent); font-size: 14px; font-weight: 580 }
+#help, #faq-jump, #guide a, .back, noscript a { color: var(--accent); font-size: 14px; font-weight: 580 }
 #help { flex: none; min-height: 44px; margin-block: -7px }
 #guide,#note { margin: 0 0 14px; font-size: 14px; color: var(--muted) }
 #guide { border-radius: 14px; padding: 15px 18px; line-height: 1.75; background: var(--tint); color: var(--text) }
-#guide a { margin-top: 6px }
+#guide a, #faq-jump { margin-top: 6px }
+#faq-jump { margin-right: 16px }
+#faq { scroll-margin-top: 16px }
+.questions { padding: 0 clamp(14px, 2vw, 22px); border-radius: 16px; border: 1px solid var(--border);
+  background: var(--card); box-shadow: var(--shadow) }
+.questions details + details { border-top: 1px solid var(--border) }
+.questions summary { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 16px 0; font-weight: 600; cursor: pointer; list-style: none }
+.questions summary::-webkit-details-marker { display: none }
+.questions summary::after { content: ''; width: 7px; height: 7px; flex: none; margin-right: 4px;
+  border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg) }
+.questions details[open] summary::after { transform: rotate(225deg) }
+.questions details[open] summary, .questions a { color: var(--accent) }
+.questions a { display: inline; text-decoration: underline; text-underline-offset: 3px }
+.questions p, .questions ol { margin: 0 0 12px; line-height: 1.8; font-size: 14px; max-width: 54rem }
+.questions ol { padding-left: 1.5em }
+.questions li + li { margin-top: 5px }
+.questions li::marker { color: var(--accent); font-weight: 600 }
+.questions details[open] { padding-bottom: 5px }
 #subscriptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
 .card {
   padding: 22px; display: grid; grid-template-columns: auto 1fr; align-items: center;
@@ -162,7 +180,7 @@ dialog::backdrop { background: #061e1c88 }
   .hero p { font-size: 13px; line-height: 1.6 }
   .hero p span { display: none }
   .hero br { display: block }
-  #choose, .heading { margin: 20px 0 10px }
+  #choose, #faq, .heading { margin: 20px 0 10px }
   h2 { font-size: 19px }
   .client { font-size: 12px; gap: 5px; padding: 12px 0 9px; letter-spacing: -.03em }
   #clients { grid-template-columns: 1fr 1fr 1.28fr 1.24fr }
